@@ -238,5 +238,731 @@
     "url": "https://www.facebook.com/groups/2025981137616847/",
     "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Write something...', { exact: true }).first()\u001b[22m\n\u001b[2m    - locator resolved to <span class=\"x1lliihq x6ikm8r x10wlt62 x1n2onr6\">Write something...</span>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"xf7dkkf xv54qhq x1cnzs8\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  14 × retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"xf7dkkf xv54qhq x1cnzs8\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n",
     "blockedAt": "2026-08-30T03:13:21.741Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/cudandenlu/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    56 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-09-17T12:00:54.187Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/3305854022764770/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-09-17T14:31:25.345Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/539505446765141/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    55 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-09-18T12:01:04.425Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1656966151257576/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-09-18T12:14:32.393Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1181586553037997/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-09-18T13:13:58.091Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/170494083652880/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-09-18T13:14:05.519Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/341193299670399/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-09-18T14:32:33.099Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/QUATANGDOANHNGHIEP2025/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    54 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-09-20T12:01:07.804Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/congdongketoann/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-09-20T12:01:18.298Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1810670599183176/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-09-20T14:13:49.788Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/808905337670962/",
+    "reason": "Lỗi khi đăng bài: Không tìm thấy ô nhập caption.",
+    "blockedAt": "2026-09-21T12:33:03.003Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1496430571296851/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    53 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-09-21T13:09:31.029Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1574958276684197/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    56 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-09-21T13:42:59.488Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/586543564822202/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    53 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n",
+    "blockedAt": "2026-09-21T13:56:13.323Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/240547748085728/",
+    "reason": "Group chỉ cho admin đăng bài.",
+    "blockedAt": "2026-09-21T14:02:25.522Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/xuongsileaodai/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    54 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-09-21T14:37:54.942Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/499236764549226/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    53 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-09-23T12:01:18.871Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/cudanthaiha/",
+    "reason": "Lỗi khi đăng bài: Không tìm thấy ô nhập caption.",
+    "blockedAt": "2026-09-23T12:10:32.868Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1400155290550898/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    53 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-09-23T12:35:49.726Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/934837387367006/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    54 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-09-23T12:53:28.100Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/988200197863392/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    52 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-09-23T13:00:31.814Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/831249007585262/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    52 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-09-23T13:13:58.565Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/846239480017903/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    52 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-09-23T14:15:32.591Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/291427832876234/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    57 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-09-26T12:01:17.447Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/345005618688729/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    54 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-09-29T12:18:20.106Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1258807481642863/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    54 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-09-30T12:28:48.363Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/hoasaphoatuoivaphulieu.vn/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    57 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-10-01T12:01:13.911Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/854565716450841/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    56 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-10-01T12:33:11.768Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/139595904757966/",
+    "reason": "Lỗi khi đăng bài: page.goto: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://www.facebook.com/groups/139595904757966/\", waiting until \"domcontentloaded\"\u001b[22m\n",
+    "blockedAt": "2026-10-01T23:33:03.197Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/352158066562718/",
+    "reason": "Lỗi khi đăng bài: page.goto: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://www.facebook.com/groups/352158066562718/\", waiting until \"domcontentloaded\"\u001b[22m\n",
+    "blockedAt": "2026-10-01T23:33:48.414Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/625109884935670/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    31 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-10-01T23:34:34.993Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/388486702003582/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  52 × retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-10-02T12:01:10.175Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/510474001371733/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    10 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n",
+    "blockedAt": "2026-10-02T14:46:51.981Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1373749966615911/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    57 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-10-05T12:16:52.322Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/372296703858620/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    57 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-10-05T13:22:25.497Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/muabangioquatet/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    56 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-10-05T13:30:12.901Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/250657204545800/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    57 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-10-05T13:30:50.356Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1065451974442633/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    56 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-10-05T14:06:44.908Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1679397669543552/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    56 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-10-06T12:00:55.039Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1012786839605209/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    56 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-10-06T14:26:21.868Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/860475089480792/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    56 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-10-07T12:00:57.507Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/2936049153363043/",
+    "reason": "Lỗi khi đăng bài: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[contenteditable=\"true\"][role=\"textbox\"]').last()\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" spellcheck=\"true\" contenteditable=\"true\" data-lexical-editor=\"true\" aria-label=\"Comment as Cung Hỷ Phát Tài\" data-interactable=\"|keydown||input||click|\" aria-placeholder=\"Comment as Cung Hỷ Phát Tài\" class=\"xzsf02u x1a2a7pz x1n2onr6 x14wi4xw notranslate\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    56 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"__fb-light-mode x1qjc9v5 x9f619 x78zum5 xdt5ytf xl56j7k x1c4vz4f xg6iff7\">…</div> from <div>…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "blockedAt": "2026-10-08T14:41:36.425Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/quatetdangcap/",
+    "reason": "Lỗi khi đăng bài: Không tìm thấy ô nhập caption.",
+    "blockedAt": "2026-10-08T14:50:43.915Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/377811886050150/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:00:20.994Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/chocudanchungcuhanjardinno1t7/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:00:28.124Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/415565940789802/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:00:35.563Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/cudanchungcuhanoi/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:00:42.924Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/985101529134280/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:00:50.484Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/681654507399980/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:00:57.948Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1887108298289628/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:01:05.382Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1513007625640296/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:01:19.975Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/890020662052282/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:01:27.643Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/589873106051498/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:01:34.498Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/260017293741666/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:01:41.392Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1014706703309025/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:01:48.213Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/314656651656944/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:01:54.987Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1388241678767690/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:02:01.789Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/723493338990548/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:02:08.579Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1718414401975148/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:02:15.386Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/703120608292704/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:02:22.184Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/3439990476319546/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:02:29.000Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/458467819537142/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:02:35.782Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/822495248579036/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:02:42.600Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1873161959576643/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:02:49.433Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/668713900336468/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:02:56.231Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1111843929001433/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:03:03.016Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/225622575730258/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:03:09.834Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/thegioiquatet/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-10T12:03:16.643Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/358552612550829/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:00:22.484Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/2320976504787217/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:00:31.323Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/3445272159044788/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:00:38.729Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/929439322285851/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:00:46.210Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/5628548407193309/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:00:53.771Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/743921263938878/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:01:00.891Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/339912475635265/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:01:08.315Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1596259673984913/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:01:15.602Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/139141826283604/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:01:23.093Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/670822850629393/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:01:29.889Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/quatangruouvang2026/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:01:36.645Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/congdongnguoivietnamtainhatban01/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:01:43.495Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/509684051328559/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:01:50.245Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1905849669840132/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:01:57.049Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/820164802443055/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:02:03.802Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/931872194082274/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:02:10.555Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1439767516743363/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:02:17.312Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1053063595659261/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:02:24.053Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1299175910651179/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:02:30.800Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1747827395441261/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:02:37.571Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/714196293460523/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:02:44.326Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/quabieutet.vn/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:02:51.077Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/769717688418668/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:02:57.807Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1487234448563651/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:03:04.554Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/6219832564737018/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-11T12:03:11.562Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/894995634746855/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-12T12:00:31.004Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/mailoan/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-12T12:00:38.732Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/439824857535488/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-12T12:00:46.286Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1120292618909897/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-12T12:00:53.427Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/659554274755662/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-10-12T12:01:01.020Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/congdongnguoivietnamtaidailoan01/",
+    "reason": "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group.",
+    "blockedAt": "2026-11-15T12:34:27.285Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1699086117267804/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - navigating to \"https://www.facebook.com/groups/1699086117267804/\", waiting until \"domcontentloaded\"\u001b[22m\n",
+    "blockedAt": "2026-11-15T12:34:27.308Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1409922869098822/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed",
+    "blockedAt": "2026-11-15T12:34:27.326Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1246206170092039/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed",
+    "blockedAt": "2026-11-15T12:34:27.391Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/metri.hanoi.0866.463.203/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed",
+    "blockedAt": "2026-11-15T12:34:27.405Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/517772401618874/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed",
+    "blockedAt": "2026-11-15T12:34:27.414Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/chohanoi2/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed",
+    "blockedAt": "2026-11-15T12:34:27.423Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1132649888161660/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed",
+    "blockedAt": "2026-11-15T12:34:27.436Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/6341549359304852/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed",
+    "blockedAt": "2026-11-15T12:34:27.444Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/3158476340832560/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed",
+    "blockedAt": "2026-11-15T12:34:27.456Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/555584205592686/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed",
+    "blockedAt": "2026-11-15T12:34:27.475Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/307842330282337/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed",
+    "blockedAt": "2026-11-15T12:34:27.482Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/448287741486186/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed",
+    "blockedAt": "2026-11-15T12:34:27.490Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/232317919154052/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed",
+    "blockedAt": "2026-11-15T12:34:27.501Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/chohanoi555/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed",
+    "blockedAt": "2026-11-15T12:34:27.509Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/361320780681134/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed",
+    "blockedAt": "2026-11-15T12:34:27.516Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/7608676132559421/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed",
+    "blockedAt": "2026-11-15T12:34:27.524Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/831380867964812/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed",
+    "blockedAt": "2026-11-15T12:34:27.532Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/652680813221762/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed",
+    "blockedAt": "2026-11-15T12:34:27.539Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/712577795497563/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed",
+    "blockedAt": "2026-11-15T12:34:27.546Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/chocudantamtrinh/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed",
+    "blockedAt": "2026-11-15T12:34:27.555Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/1113939009623043/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed",
+    "blockedAt": "2026-11-15T12:34:27.562Z"
+  },
+  {
+    "name": "View group",
+    "url": "https://www.facebook.com/groups/971540991118496/",
+    "reason": "Lỗi khi đăng bài: page.goto: Target page, context or browser has been closed",
+    "blockedAt": "2026-11-15T12:34:27.571Z"
   }
 ]

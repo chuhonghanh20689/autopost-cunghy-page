@@ -84,87 +84,46 @@ async function switchToPage(page: Page): Promise<boolean> {
   console.log('========================================');
 
   /*
-   * Trên Facebook của bạn hiện tại:
-   *
-   * nth(0) = Đảo Bánh Quy cá nhân
-   * nth(1) = Đảo Bánh Quy Page
-   *
-   * Vì hai cái cùng tên nên phải chọn nth(1).
+   * Chọn theo tên Page chính xác, không dựa vào thứ tự nth(1).
+   * Số lượng profile và thứ tự hiển thị có thể thay đổi.
    */
-
-  const pageNames = page.getByText(PAGE_NAME, {
+  const pageOptions = page.getByText(PAGE_NAME, {
     exact: true,
   });
 
-  const count = await pageNames.count();
+  const count = await pageOptions.count();
 
   console.log(
-    `🔎 Tìm thấy ${count} phần tử tên "${PAGE_NAME}".`
+    `🔎 Tìm thấy ${count} lựa chọn có tên chính xác "${PAGE_NAME}".`
   );
 
-  if (count < 2) {
-    console.log(
-      '❌ Không tìm thấy đủ 2 phần tử để xác định Page.'
-    );
+  if (count === 0) {
+    console.log('❌ Không tìm thấy Page mục tiêu trong danh sách profile.');
 
-    const bodyText = await page.locator('body').innerText();
-
+    const bodyText = await page.locator('body').innerText().catch(() => '');
     console.log('\n========== FACEBOOK TEXT ==========');
     console.log(bodyText.substring(0, 5000));
     console.log('===================================\n');
-
     return false;
   }
 
-  const pageOption = pageNames.nth(1);
+  try {
+    const pageOption = pageOptions.last();
 
-  console.log('✅ Đã xác định Page là phần tử thứ 2.');
+    await pageOption.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+    await pageOption.click({ timeout: 10000 });
 
-  await pageOption.scrollIntoViewIfNeeded();
+    console.log(`✅ Đã click lựa chọn "${PAGE_NAME}".`);
+    console.log('⏳ Chờ Facebook chuyển sang Page...');
+    await page.waitForTimeout(7000);
 
-  await page.waitForTimeout(500);
-
-  const box = await pageOption.boundingBox();
-
-  if (!box) {
-    console.log('❌ Không lấy được vị trí của Page.');
-
+    return true;
+  } catch (error) {
+    console.log(`❌ Không click được lựa chọn "${PAGE_NAME}".`);
+    console.error(error);
     return false;
   }
-
-  console.log(
-    `📍 Page position: ` +
-    `x=${Math.round(box.x)}, ` +
-    `y=${Math.round(box.y)}, ` +
-    `w=${Math.round(box.width)}, ` +
-    `h=${Math.round(box.height)}`
-  );
-
-  /*
-   * Không dùng locator.click().
-   *
-   * Facebook profile switcher là component động,
-   * nên click bằng mouse vào chính vị trí text
-   * ổn định hơn.
-   */
-
-  const clickX = box.x + box.width / 2;
-  const clickY = box.y + box.height / 2;
-
-  console.log(
-    `👉 Đang click tại x=${Math.round(clickX)}, ` +
-    `y=${Math.round(clickY)}...`
-  );
-
-  await page.mouse.click(clickX, clickY);
-
-  console.log('✅ Đã gửi click.');
-
-  console.log('⏳ Chờ Facebook chuyển sang Page...');
-
-  await page.waitForTimeout(5000);
-
-  return true;
 }
 
 async function verifyPage(page: Page): Promise<boolean> {
@@ -198,23 +157,7 @@ async function verifyPage(page: Page): Promise<boolean> {
     return true;
   }
 
-  /*
-   * Facebook đôi khi dùng text khác tùy giao diện.
-   * Kiểm tra thêm tên Page trong phần composer.
-   */
-
-  if (
-    bodyText.includes(PAGE_NAME) &&
-    !bodyText.includes('Sign in')
-  ) {
-    console.log('\n⚠️ Có vẻ đã chuyển Page.');
-    console.log(`📄 Đang thấy tên: ${PAGE_NAME}`);
-    console.log(
-      '👉 Không xác nhận được tuyệt đối bằng composer.'
-    );
-
-    return true;
-  }
+  // Không xác nhận dựa vào tên Page trong body vì tên có thể còn ở menu profile.
 
   console.log('\n❌ Chưa xác nhận được Page.');
 

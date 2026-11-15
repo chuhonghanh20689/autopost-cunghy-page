@@ -1072,14 +1072,80 @@ async function main(): Promise<void> {
     );
   }
 
+  /*
+   * Đồng bộ state bị reset về 0 ngay sau khi prepare batch.
+   * Chỉ tự khôi phục khi campaign trùng và lastPreparedAt
+   * khớp createdAt của batch (cùng một lần chuẩn bị).
+   * Không thay đổi totalPosted hoặc lịch sử đăng.
+   */
   if (
-    state.nextGroupIndex !==
-    batch.startGroupIndex
+    state.nextGroupIndex === 0 &&
+    batch.startGroupIndex > 0 &&
+    state.lastPreparedAt &&
+    batch.createdAt &&
+    Math.abs(
+      new Date(state.lastPreparedAt).getTime() -
+      new Date(batch.createdAt).getTime()
+    ) <= 60_000
+  ) {
+    state.nextGroupIndex = batch.startGroupIndex;
+
+    writeJson(
+      STATE_FILE,
+      state
+    );
+
+    console.log(
+      `🔄 Đã đồng bộ posting-state về group ${state.nextGroupIndex + 1} ` +
+      `vì state và batch có cùng thời điểm chuẩn bị.`
+    );
+  }
+
+  if (
+    !Number.isInteger(state.nextGroupIndex) ||
+    state.nextGroupIndex < batch.startGroupIndex ||
+    state.nextGroupIndex > batch.endGroupIndex + 1
   ) {
     throw new Error(
-      "Batch không khớp posting-state. " +
-      "Dừng để tránh đăng nhầm group."
+      `Posting-state không nằm trong phạm vi batch. ` +
+      `nextGroupIndex=${state.nextGroupIndex}, ` +
+      `batch=${batch.startGroupIndex}→${batch.endGroupIndex}. ` +
+      `Dừng để tránh đăng nhầm group.`
     );
+  }
+
+  /*
+   * TỰ ĐỘNG BẮT ĐẦU LẠI BATCH:
+   * Nếu lần chạy trước đã xử lý hết batch (nextGroupIndex vượt
+   * endGroupIndex), đưa con trỏ về group đầu tiên của batch.
+   * Nếu chương trình bị dừng giữa chừng, vẫn tiếp tục từ group
+   * kế tiếp, không reset và không đăng lại các group đã xử lý.
+   */
+  if (state.nextGroupIndex > batch.endGroupIndex) {
+    state.nextGroupIndex = batch.startGroupIndex;
+
+    writeJson(
+      STATE_FILE,
+      state
+    );
+
+    console.log(
+      `🔁 Batch trước đã hoàn tất. Tự động bắt đầu lại từ group ` +
+      `${batch.startGroupIndex + 1} (bài 1/${batch.posts.length}).`
+    );
+  }
+
+  // Các bài trong batch phải được sắp theo groupIndex tăng dần.
+  for (let i = 1; i < batch.posts.length; i++) {
+    if (
+      batch.posts[i].groupIndex <=
+      batch.posts[i - 1].groupIndex
+    ) {
+      throw new Error(
+        "Danh sách posts trong daily-batch.json không được sắp xếp " +
+        "theo groupIndex tăng dần."
+      );
+    }
   }
 
   /*
@@ -1158,17 +1224,20 @@ async function main(): Promise<void> {
    * 6. Xác định bài cần chạy
    */
   const currentIndex =
-    state.nextGroupIndex -
-    batch.startGroupIndex;
-
-  if (
-    currentIndex < 0 ||
-    currentIndex >=
-      batch.posts.length
-  ) {
-    throw new Error(
-      "Không xác định được bài cần đăng."
+    batch.posts.findIndex(
+      (post) =>
+        post.groupIndex >= state.nextGroupIndex
     );
+
+  if (currentIndex === -1) {
+    console.log(
+      "ℹ️ Batch này không còn group nào cần xử lý."
+    );
+    console.log(
+      `📈 Tổng bài đã đăng: ${state.totalPosted}`
+    );
+    await context.close();
+    return;
   }
 
   console.log(
