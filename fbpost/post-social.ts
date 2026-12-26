@@ -7,7 +7,11 @@ import { getInstagramPostPermalink, publishInstagramCarousel } from "./social/in
 import { getThreadsPostPermalink, publishThreadsCarousel } from "./social/threads";
 import { PlatformResult, SocialBatch, SocialRunState } from "./social/types";
 
-const BATCH_FILE = rootPath("data", "daily-batch.json");
+// Prefer the handoff created by post-personal-profile.ts after its Facebook
+// post succeeds. Keep daily-batch as a compatibility fallback for standalone
+// social runs that do not originate from the combined launcher.
+const SOCIAL_HANDOFF_FILE = rootPath("data", "social-current-post.json");
+const LEGACY_BATCH_FILE = rootPath("data", "daily-batch.json");
 const STATE_FILE = rootPath("data", "social-posting-state.json");
 const LOG_DIR = rootPath("logs");
 
@@ -122,8 +126,16 @@ function result(status: PlatformResult["status"], error?: unknown, postId?: stri
 }
 
 async function main(): Promise<void> {
-  if (!fs.existsSync(BATCH_FILE)) throw new Error("Chưa có daily-batch.json. Hãy chạy bước chuẩn bị batch Facebook trước.");
-  const batch = readJson<SocialBatch>(BATCH_FILE);
+  const batchFile = fs.existsSync(SOCIAL_HANDOFF_FILE)
+    ? SOCIAL_HANDOFF_FILE
+    : LEGACY_BATCH_FILE;
+  if (!fs.existsSync(batchFile)) {
+    throw new Error("Chưa có social-current-post.json. Hãy chạy run-personal-profile-3-posts.bat để tạo nội dung social mới.");
+  }
+  if (batchFile === LEGACY_BATCH_FILE) {
+    console.warn("⚠️ Không có social handoff mới; đang dùng daily-batch.json tương thích cũ.");
+  }
+  const batch = readJson<SocialBatch>(batchFile);
   if (!batch.posts?.length) throw new Error("daily-batch.json không có bài đăng.");
 
   // One cross-platform post per daily batch, not one copy for each of the 25 Facebook Groups.
@@ -261,7 +273,7 @@ async function main(): Promise<void> {
     }
     save();
   } else if (instagramEnabled) {
-    console.log("⏭️ Instagram đã đăng trong batch này; bỏ qua để tránh trùng.");
+    console.log(`⏭️ Instagram đã đăng trong batch này; bỏ qua để tránh trùng. ID=${state.instagram.postId || "không có"}${state.instagram.permalink ? ` | ${state.instagram.permalink}` : ""}`);
   }
 
   if (threadsEnabled && state.threads.status !== "posted") {
@@ -295,7 +307,7 @@ async function main(): Promise<void> {
     }
     save();
   } else if (threadsEnabled) {
-    console.log("⏭️ Threads đã đăng trong batch này; bỏ qua để tránh trùng.");
+    console.log(`⏭️ Threads đã đăng trong batch này; bỏ qua để tránh trùng. ID=${state.threads.postId || "không có"}${state.threads.permalink ? ` | ${state.threads.permalink}` : ""}`);
   }
 
   fs.mkdirSync(LOG_DIR, { recursive: true });

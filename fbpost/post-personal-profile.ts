@@ -2037,6 +2037,27 @@ const captionIndex =
       1
     );
 
+    // Handoff the exact successful Facebook post's caption and images to the
+    // independent Instagram/Threads publisher. This sidecar does not alter
+    // Facebook posting behavior or its existing state.
+    const socialHandoffFile = path.join(DATA_DIR, "social-current-post.json");
+    const socialHandoff = {
+      createdAt: new Date().toISOString(),
+      campaign: campaignName,
+      campaignName: campaign.name,
+      imagesPerPost,
+      posts: [{
+        index: 1,
+        captionIndex,
+        caption,
+        images: selectedImages
+      }]
+    };
+    const socialHandoffTemp = `${socialHandoffFile}.tmp`;
+    fs.writeFileSync(socialHandoffTemp, JSON.stringify(socialHandoff, null, 2), "utf8");
+    fs.renameSync(socialHandoffTemp, socialHandoffFile);
+    console.log("📦 Đã bàn giao đúng caption + ảnh của bài Facebook cho Instagram/Threads.");
+
     state.nextCaptionIndex =
       (captionIndex + 1) % captions.length;
 writeJson(
