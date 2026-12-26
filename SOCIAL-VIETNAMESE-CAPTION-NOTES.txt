@@ -1,0 +1,10 @@
+SOCIAL CAPTION UPDATE
+
+Instagram and Threads now receive a Vietnamese-only caption derived from the existing bilingual fullCaption.
+- Keeps the Vietnamese paragraph.
+- Keeps only Vietnamese campaign hashtags (e.g. #QuaTet, #BanhQuyTet, #TetNguyenDan).
+- Removes the English translation and English hashtags.
+- Preserves the complete contact footer, including phone, Zalo and address lines.
+- Threads shortening preserves hashtags and contact details; only the Vietnamese body may be shortened to fit 500 characters. If the footer itself cannot fit, publishing stops with a clear error rather than cutting contact information.
+
+Facebook source captions and Facebook Playwright files are unchanged.

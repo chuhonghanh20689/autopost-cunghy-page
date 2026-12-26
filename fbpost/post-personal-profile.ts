@@ -292,238 +292,166 @@ async function findVisibleText(
    FACEBOOK PAGE COMPOSER
 ============================================================ */
 
-async function isCustomerChatPopupVisible(page: Page): Promise<boolean> {
-  const titles = [
-    "Speak with people directly",
-    "Chat directly with customers"
-  ];
+/**
+ * Detect Facebook's optional customer-chat suggestion without depending on
+ * its heading. Meta changes the heading copy frequently. The stable structure
+ * is a visible modal containing the optional CTA explanation and its actions.
+ * We first use semantic dialog containers, then fall back to the smallest
+ * visible common ancestor of the modal actions.
+ */
+async function findCustomerChatPopup(page: Page): Promise<Locator | null> {
+  const visible = async (loc: Locator) => loc.isVisible().catch(() => false);
+  const dialogCandidates = page.locator('[role="dialog"], [aria-modal="true"]');
+  const dialogCount = await dialogCandidates.count().catch(() => 0);
 
-  for (const title of titles) {
-    const matches = page.getByText(title, { exact: true });
-    const count = await matches.count().catch(() => 0);
-
-    for (let index = count - 1; index >= 0; index--) {
-      if (await matches.nth(index).isVisible().catch(() => false)) {
-        return true;
-      }
-    }
+  for (let i = dialogCount - 1; i >= 0; i--) {
+    const dialog = dialogCandidates.nth(i);
+    if (!(await visible(dialog))) continue;
+    const text = (await dialog.innerText().catch(() => '')).replace(/\s+/g, ' ').toLowerCase();
+    const hasDismiss = /\bnot now\b|\bno thanks\b|\bskip\b|\bmaybe later\b/.test(text);
+    const hasPositive = /\badd button\b|\badd call now\b|\bcall now\b/.test(text);
+    const isOptionalChatPrompt = /\bspeak\b|\bchat\b|\bcall now\b/.test(text);
+    if (hasDismiss && hasPositive && isOptionalChatPrompt) return dialog;
   }
 
-  return false;
-}
-
-async function dismissCustomerChatPopup(page: Page): Promise<void> {
-  const popupTitles = [
-    "Speak with people directly",
-    "Chat directly with customers"
+  // Some Facebook versions render this overlay without role=dialog.
+  // Find the visible dismiss action and walk upwards to its smallest panel
+  // that also contains the positive CTA and Call Now explanation.
+  const dismissLabels = [/^not now$/i, /^no thanks$/i, /^skip$/i];
+  const positiveLabels = [/^add button$/i, /^add call now$/i, /^call now$/i];
+  const dismissLocators = [
+    page.getByText(dismissLabels[0], { exact: true }),
+    page.getByText(dismissLabels[1], { exact: true }),
+    page.getByText(dismissLabels[2], { exact: true }),
+  ];
+  const positiveLocators = [
+    page.getByText(positiveLabels[0], { exact: true }),
+    page.getByText(positiveLabels[1], { exact: true }),
+    page.getByText(positiveLabels[2], { exact: true }),
   ];
 
-  const findVisibleTitle = async (): Promise<Locator | null> => {
-    for (const text of popupTitles) {
-      const matches = page.getByText(text, { exact: true });
-      const count = await matches.count().catch(() => 0);
-      for (let i = count - 1; i >= 0; i--) {
-        const item = matches.nth(i);
-        if (await item.isVisible().catch(() => false)) return item;
-      }
-    }
-    return null;
-  };
-
-  const popupDeadline = Date.now() + 10_000;
-  let title = await findVisibleTitle();
-  while (!title && Date.now() < popupDeadline) {
-    await page.waitForTimeout(250);
-    title = await findVisibleTitle();
-  }
-  if (!title) return;
-
-  console.log('⚠️ Facebook customer-chat popup is visible. Closing it before continuing.');
-
-  for (let attempt = 1; attempt <= 5; attempt++) {
-    title = await findVisibleTitle();
-    if (!title) {
-      console.log('✅ Popup đã đóng.');
-      return;
-    }
-
-    // The actual Facebook control is a SPAN inside nested DIVs (not a button).
-    // Once the popup title is confirmed visible, target the exact visible text;
-    // do not rely on a brittle ancestor-depth test.
-    const notNow = page.locator("span").filter({ hasText: /^Not now$/i });
-    const count = await notNow.count().catch(() => 0);
-
+  for (const dismiss of dismissLocators) {
+    const count = await dismiss.count().catch(() => 0);
     for (let i = count - 1; i >= 0; i--) {
-      const target = notNow.nth(i);
-      if (!(await target.isVisible().catch(() => false))) continue;
-
-      const exactText = await target.evaluate(
-        el => (el.textContent || "").trim().toLowerCase() === "not now"
-      ).catch(() => false);
-      if (!exactText) continue;
-
-      console.log(`🖱️ Click SPAN "Not now" (lần ${attempt}/5).`);
-      await target.scrollIntoViewIfNeeded().catch(() => {});
-      const box = await target.boundingBox().catch(() => null);
-
-      // Try a normal trusted click first, then force click, then mouse coordinates.
-      await target.click({ timeout: 2_500 }).catch(async () => {
-        await target.click({ timeout: 2_500, force: true }).catch(() => {});
-      });
-
-      await page.waitForTimeout(800);
-      if (!(await findVisibleTitle())) {
-        console.log('✅ Popup đã đóng bằng "Not now".');
-        return;
-      }
-
-      if (box) {
-        await page.mouse.click(
-          box.x + box.width / 2,
-          box.y + box.height / 2
-        ).catch(() => {});
-        await page.waitForTimeout(800);
-        if (!(await findVisibleTitle())) {
-          console.log('✅ Popup đã đóng bằng tọa độ của "Not now".');
-          return;
-        }
-      }
-
-      // Some Meta UI versions bind the handler to a wrapping DIV rather than
-      // the SPAN. Walk a few ancestors and click the smallest visible wrapper
-      // whose text is exactly the Not now action.
-      for (let depth = 1; depth <= 5; depth++) {
-        const wrapper = target.locator(`xpath=${"..".repeat(depth)}`);
-        const wrapperVisible = await wrapper.isVisible().catch(() => false);
-        if (!wrapperVisible) continue;
-        const wrapperText = await wrapper.evaluate(
-          el => (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase()
-        ).catch(() => "");
-        if (wrapperText !== "not now") continue;
-
-        await wrapper.click({ timeout: 2_000, force: true }).catch(() => {});
-        await page.waitForTimeout(700);
-        if (!(await findVisibleTitle())) {
-          console.log('✅ Popup đã đóng bằng wrapper của "Not now".');
-          return;
-        }
-      }
-    }
-
-    // Last-resort safe dismissal: click the popup's own top-right close X.
-    // The popup title is still visible, and the coordinate is calculated from
-    // the smallest ancestor containing title + both action labels.
-    title = await findVisibleTitle();
-    if (title) {
-      const popupRect = await title.evaluate((el) => {
+      const action = dismiss.nth(i);
+      if (!(await visible(action))) continue;
+      const panel = await action.evaluateHandle((el) => {
         let node: HTMLElement | null = el as HTMLElement;
-        for (let depth = 0; node && depth < 40; depth++, node = node.parentElement) {
-          const text = (node.innerText || "").replace(/\s+/g, " ").toLowerCase();
-          if (
-            text.includes("not now") &&
-            text.includes("add button") &&
-            (text.includes("speak with people directly") ||
-             text.includes("chat directly with customers"))
-          ) {
-            const r = node.getBoundingClientRect();
-            if (r.width > 300 && r.height > 200) {
-              return { x: r.x, y: r.y, width: r.width, height: r.height };
-            }
-          }
+        for (let depth = 0; node && depth < 14; depth++, node = node.parentElement) {
+          const text = (node.innerText || '').replace(/\s+/g, ' ').toLowerCase();
+          const hasPositive = /add button|add call now|call now/.test(text);
+          const hasContext = /speak|chat|call now/.test(text);
+          const rect = node.getBoundingClientRect();
+          if (hasPositive && hasContext && rect.width >= 280 && rect.height >= 160) return node;
         }
         return null;
       }).catch(() => null);
-
-      if (popupRect) {
-        console.log('↪️ "Not now" chưa đóng popup; thử nút X của chính popup.');
-        await page.mouse.click(
-          popupRect.x + popupRect.width - 36,
-          popupRect.y + 32
-        ).catch(() => {});
-        await page.waitForTimeout(900);
-        if (!(await findVisibleTitle())) {
-          console.log('✅ Popup đã đóng bằng nút X.');
-          return;
+      if (!panel) continue;
+      const locator = page.locator('body').locator('xpath=//*').filter({ has: action }).last();
+      // Return the DOM panel by a stable unique locator where possible.
+      const panelLocator = page.locator('[role="dialog"], [aria-modal="true"]');
+      const pCount = await panelLocator.count().catch(() => 0);
+      if (pCount) {
+        for (let j = pCount - 1; j >= 0; j--) {
+          const candidate = panelLocator.nth(j);
+          if (await visible(candidate)) return candidate;
         }
       }
+      // The caller can still dismiss via the globally visible action.
+      return action.locator('xpath=../..');
     }
-
-    await page.waitForTimeout(500);
   }
-
-  const screenshotPath = path.join(
-    DATA_DIR,
-    `customer-chat-popup-stuck-${Date.now()}.png`
-  );
-  await page.screenshot({ path: screenshotPath, fullPage: false }).catch(() => {});
-
-  throw new Error(
-    `Popup Facebook vẫn còn sau 5 lần thử đóng. Đã dừng để tránh thao tác lên composer khi popup đang che. Debug: ${screenshotPath}`
-  );
+  return null;
 }
 
-async function dismissCustomerChatPopupRepeated(
-  page: Page,
-  attempts = 5
-): Promise<void> {
-  /*
-   * IMPORTANT FIX:
-   * Facebook often leaves hidden/duplicate copies of the popup title in the
-   * DOM after navigation or re-render. Checking only locator.last() can inspect
-   * a hidden copy and incorrectly conclude that no popup is visible, even
-   * while the real popup is covering the composer.
-   *
-   * Scan EVERY matching title and return true if ANY one is visible.
-   */
-  const popupIsVisible = async (): Promise<boolean> => {
-    const titles = [
-      "Speak with people directly",
-      "Chat directly with customers"
-    ];
+async function isCustomerChatPopupVisible(page: Page): Promise<boolean> {
+  return (await findCustomerChatPopup(page)) !== null;
+}
 
-    for (const title of titles) {
-      const matches = page.getByText(title, { exact: true });
-      const count = await matches.count().catch(() => 0);
+async function dismissCustomerChatPopup(page: Page): Promise<void> {
+  const deadline = Date.now() + 8_000;
+  let panel = await findCustomerChatPopup(page);
+  while (!panel && Date.now() < deadline) {
+    await page.waitForTimeout(250);
+    panel = await findCustomerChatPopup(page);
+  }
+  if (!panel) return;
 
-      for (let index = count - 1; index >= 0; index--) {
-        const candidate = matches.nth(index);
-        if (await candidate.isVisible().catch(() => false)) {
-          return true;
+  console.log('⚠️ Phát hiện popup gợi ý Call Now bằng cấu trúc hộp thoại; không phụ thuộc tiêu đề.');
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    panel = await findCustomerChatPopup(page);
+    if (!panel) {
+      console.log('✅ Popup đã biến mất.');
+      return;
+    }
+
+    const actionPatterns = [/^Not now$/i, /^No thanks$/i, /^Skip$/i];
+    let clicked = false;
+    for (const pattern of actionPatterns) {
+      const candidates = page.getByText(pattern, { exact: true });
+      const count = await candidates.count().catch(() => 0);
+      for (let i = count - 1; i >= 0; i--) {
+        const target = candidates.nth(i);
+        if (!(await target.isVisible().catch(() => false))) continue;
+        const box = await target.boundingBox().catch(() => null);
+        await target.scrollIntoViewIfNeeded().catch(() => {});
+        await target.click({ timeout: 2_000 }).catch(async () => {
+          await target.click({ timeout: 2_000, force: true }).catch(() => {});
+        });
+        await page.waitForTimeout(700);
+        if (!(await findCustomerChatPopup(page))) {
+          console.log('✅ Đã đóng popup bằng hành động bỏ qua.');
+          return;
         }
+        if (box) {
+          await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2).catch(() => {});
+          await page.waitForTimeout(500);
+          if (!(await findCustomerChatPopup(page))) return;
+        }
+        clicked = true;
       }
     }
 
-    return false;
-  };
+    // Last fallback: close X inside the detected modal, not a page-level X.
+    const closeSelectors = [
+      'button[aria-label*="Close" i]',
+      '[role="button"][aria-label*="Close" i]',
+      'button[aria-label*="Đóng" i]',
+      '[role="button"][aria-label*="Đóng" i]',
+    ];
+    for (const selector of closeSelectors) {
+      const close = panel.locator(selector).last();
+      if (!(await close.isVisible().catch(() => false))) continue;
+      await close.click({ timeout: 2_000, force: true }).catch(() => {});
+      await page.waitForTimeout(700);
+      if (!(await findCustomerChatPopup(page))) {
+        console.log('✅ Đã đóng popup bằng nút close của modal.');
+        return;
+      }
+    }
+    if (!clicked) await page.waitForTimeout(500);
+  }
 
+  const screenshotPath = path.join(DATA_DIR, `customer-chat-popup-stuck-${Date.now()}.png`);
+  await page.screenshot({ path: screenshotPath, fullPage: false }).catch(() => {});
+  throw new Error(`Popup gợi ý Call Now vẫn còn sau 5 lần thử. Đã dừng để tránh click nhầm. Debug: ${screenshotPath}`);
+}
+
+async function dismissCustomerChatPopupRepeated(page: Page, attempts = 5): Promise<void> {
   for (let i = 0; i < attempts; i++) {
-    const visibleBefore = await popupIsVisible();
-    if (!visibleBefore) return;
-
-    console.log(
-      `🔄 Phát hiện popup customer-chat đang HIỂN THỊ. Xử lý lần ${i + 1}/${attempts}...`
-    );
-
+    if (!(await isCustomerChatPopupVisible(page))) return;
+    console.log(`🔄 Popup Call Now đang hiển thị; xử lý lần ${i + 1}/${attempts}...`);
     await dismissCustomerChatPopup(page);
     await page.waitForTimeout(500);
-
-    if (!(await popupIsVisible())) {
-      console.log("✅ Đã xác nhận popup biến mất khỏi giao diện.");
+    if (!(await isCustomerChatPopupVisible(page))) {
+      console.log('✅ Đã xác nhận popup biến mất khỏi giao diện.');
       return;
     }
   }
-
-  if (await popupIsVisible()) {
-    const screenshotPath = path.join(
-      DATA_DIR,
-      `customer-chat-popup-still-visible-${Date.now()}.png`
-    );
+  if (await isCustomerChatPopupVisible(page)) {
+    const screenshotPath = path.join(DATA_DIR, `customer-chat-popup-still-visible-${Date.now()}.png`);
     await page.screenshot({ path: screenshotPath, fullPage: false }).catch(() => {});
-
-    throw new Error(
-      `Facebook vẫn hiển thị popup gợi ý chat sau ${attempts} lần thử. ` +
-      `Đã dừng để không thao tác xuyên qua popup. Debug: ${screenshotPath}`
-    );
+    throw new Error(`Facebook vẫn hiển thị popup Call Now sau ${attempts} lần thử. Đã dừng an toàn. Debug: ${screenshotPath}`);
   }
 }
 
@@ -570,7 +498,7 @@ async function getComposerDialog(
 
     const text = await dialog.innerText().catch(() => "");
 
-    if (/Chat directly with customers|Speak with people directly/i.test(text)) {
+    if (/\bnot now\b/i.test(text) && /\badd button\b|\bcall now\b/i.test(text)) {
       continue;
     }
 
@@ -1493,8 +1421,8 @@ async function publishPost(
      * dismissCustomerChatPopupRepeated() sẽ click "Not now"
      * và chờ popup biến mất.
      */
-    // Facebook Page's current popup is titled "Speak with people directly".
-    // Also support the older "Chat directly with customers" wording.
+    // Facebook may show either "Speak to people directly" or
+    // "Speak with people directly"; also support the older chat wording.
     const chatPopupVisible = await isCustomerChatPopupVisible(page);
 
     if (chatPopupVisible) {

@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "defaults": {
+    "instagram": {
+      "enabled": true
+    },
+    "threads": {
+      "enabled": true
+    }
+  },
+  "campaigns": {
+    "tet": {
+      "threads": {
+        "topicTag": "Quà Tết 2027"
+      }
+    }
+  }
+}

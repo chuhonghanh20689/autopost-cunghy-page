@@ -37,11 +37,28 @@ if errorlevel 1 (
 )
 
 echo.
+echo [3/3] Posting the same campaign to Instagram + Threads...
+echo.
+
+call "%~dp0run-social-post.bat"
+set SOCIAL_EXIT=%ERRORLEVEL%
+
+if not "%SOCIAL_EXIT%"=="0" (
+    echo.
+    echo [WARNING] Instagram/Threads had an error. Facebook personal-profile post was already completed.
+    echo           Check the social publisher log and retry with run-social-post.bat if needed.
+) else (
+    echo.
+    echo [OK] Instagram + Threads publisher finished.
+)
+
+echo.
 echo ==========================================
-echo   FACEBOOK PERSONAL PROFILE - DONE
+echo   PERSONAL PROFILE + SOCIAL - FINISHED
 echo ==========================================
-echo   ONE run = ONE post = FOUR images
+echo   Facebook personal profile: completed
+echo   Instagram + Threads: exit code %SOCIAL_EXIT%
 echo ==========================================
 echo.
 
-endlocal
+endlocal & exit /b 0

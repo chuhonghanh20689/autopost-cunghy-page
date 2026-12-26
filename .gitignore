@@ -47,3 +47,6 @@ fbpost/data/daily-batch.json
 
 # Transient posting diagnostics
 fbpost/data/posting-errors.json
+
+# Instagram / Threads publishing state
+fbpost/data/social-posting-state.json

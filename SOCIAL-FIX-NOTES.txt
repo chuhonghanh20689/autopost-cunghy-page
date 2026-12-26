@@ -1,0 +1,14 @@
+SOCIAL PUBLISHER FIX (Instagram + Threads only)
+
+What changed:
+- fbpost/post-social.ts now preflights every image in the selected social batch before starting Cloudinary uploads.
+- If a batch path is stale but the same filename exists in the campaign's configured imageFolder, the social publisher resolves it there.
+- Cloudinary URLs are cached in memory only after the entire image set has uploaded successfully. A failed upload can no longer leave a one-image partial array for Threads.
+- If any source image is genuinely missing, the script stops before uploading or publishing and prints all missing paths.
+
+Facebook Playwright files and workflows were not changed.
+
+Run from the project root:
+  fbpost\\run-social-post.bat
+
+This script only retries Instagram/Threads entries not already marked posted in data/social-posting-state.json.
