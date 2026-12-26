@@ -70,6 +70,11 @@ const STATE_FILE = path.join(
   "posting-state.json"
 );
 
+const POSTING_ERRORS_FILE = path.join(
+  DATA_DIR,
+  "posting-errors.json"
+);
+
 const PROFILE_DIR = path.join(
   ROOT,
   ".browser-profile"
@@ -192,6 +197,29 @@ function addBlockedGroup(
   console.log(
     `🚫 Đã đưa group vào blocked-groups.json: ${group.name}`
   );
+}
+
+function recordPostingError(group: Group, error: unknown): void {
+  let records: Array<{ name: string; url: string; reason: string; occurredAt: string }> = [];
+  if (fs.existsSync(POSTING_ERRORS_FILE)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(POSTING_ERRORS_FILE, "utf8"));
+      if (Array.isArray(parsed)) records = parsed;
+    } catch {
+      // Keep the posting flow safe if the diagnostic file is malformed.
+    }
+  }
+
+  const reason = error instanceof Error ? error.message : String(error);
+  records.push({
+    name: group.name,
+    url: group.url,
+    reason: reason.slice(0, 3000),
+    occurredAt: new Date().toISOString()
+  });
+
+  // Keep the file bounded while retaining recent diagnostics.
+  writeJson(POSTING_ERRORS_FILE, records.slice(-500));
 }
 
 function sleep(ms: number): Promise<void> {
@@ -369,6 +397,10 @@ async function checkGroupPostAccess(
       status: "blocked";
       reason: string;
     }
+  | {
+      status: "unknown";
+      reason: string;
+    }
 > {
   const explicitBlock =
     await detectPermanentPostingBlock(
@@ -382,15 +414,8 @@ async function checkGroupPostAccess(
     };
   }
 
-  /*
-   * Page project:
-   * Nếu Facebook không hiện composer, thử lại vài lần.
-   * Nếu vẫn không có composer thì coi là group Page không
-   * được phép đăng, ghi block và đi tiếp group sau.
-   *
-   * Điều này phù hợp với project này vì đây là workflow
-   * dành riêng cho Page Đảo Bánh Quy.
-   */
+  // Không thấy composer KHÔNG chứng minh Page bị cấm đăng.
+  // Chỉ trả về unknown để ghi log và thử lại ở batch sau.
   for (let attempt = 1; attempt <= 3; attempt++) {
     const composer =
       await findComposer(page);
@@ -413,39 +438,10 @@ async function checkGroupPostAccess(
   }
 
   return {
-    status: "blocked",
+    status: "unknown",
     reason:
-      "Không tìm thấy Create post/composer sau nhiều lần kiểm tra; coi là Page không có quyền đăng trong group."
+      "Không xác định được composer sau 3 lần kiểm tra; có thể do giao diện hoặc tải trang, không kết luận group bị block."
   };
-}
-
-/*
- * Một số lỗi xảy ra khi mở composer cũng là dấu hiệu Page
- * không được phép đăng. Không để chúng rơi vào catch chung
- * rồi dừng toàn chương trình.
- */
-function isBlockedLikeError(
-  error: unknown
-): boolean {
-  const message =
-    error instanceof Error
-      ? error.message
-      : String(error);
-
-  const normalized =
-    message.toLowerCase();
-
-  return (
-    normalized.includes(
-      "không tìm thấy ô tạo bài viết"
-    ) ||
-    normalized.includes(
-      "page không được phép đăng"
-    ) ||
-    normalized.includes(
-      "không tìm thấy create post"
-    )
-  );
 }
 
 /* ============================================================
@@ -529,6 +525,27 @@ async function openComposer(
 async function findPostTextbox(
   page: Page
 ): Promise<Locator | null> {
+  // Prefer the active post composer dialog. Facebook may also expose
+  // comment boxes on the group page; those must never receive the caption.
+  const dialogs = page.getByRole("dialog");
+  const dialogCount = await dialogs.count().catch(() => 0);
+
+  if (dialogCount > 0) {
+    const dialog = dialogs.last();
+    const candidates = dialog.locator(
+      '[contenteditable="true"][role="textbox"], [contenteditable="true"], textarea'
+    );
+    const count = await candidates.count().catch(() => 0);
+    for (let i = count - 1; i >= 0; i--) {
+      const candidate = candidates.nth(i);
+      const visible = await candidate.isVisible().catch(() => false);
+      if (!visible) continue;
+      const label = `${await candidate.getAttribute("aria-label").catch(() => "")} ${await candidate.getAttribute("aria-placeholder").catch(() => "")}`.toLowerCase();
+      if (label.includes("comment") || label.includes("bình luận")) continue;
+      return candidate;
+    }
+  }
+
   const selectors = [
     '[contenteditable="true"][role="textbox"]',
     '[contenteditable="true"]',
@@ -537,15 +554,14 @@ async function findPostTextbox(
   ];
 
   for (const selector of selectors) {
-    const locator =
-      page.locator(selector).last();
-
-    if (
-      await locator
-        .isVisible()
-        .catch(() => false)
-    ) {
-      return locator;
+    const locator = page.locator(selector);
+    const count = await locator.count().catch(() => 0);
+    for (let i = count - 1; i >= 0; i--) {
+      const candidate = locator.nth(i);
+      if (!(await candidate.isVisible().catch(() => false))) continue;
+      const label = `${await candidate.getAttribute("aria-label").catch(() => "")} ${await candidate.getAttribute("aria-placeholder").catch(() => "")}`.toLowerCase();
+      if (label.includes("comment") || label.includes("bình luận")) continue;
+      return candidate;
     }
   }
 
@@ -565,7 +581,8 @@ async function fillCaption(
     );
   }
 
-  await textbox.click();
+  // fill() focuses the editable directly; an extra click can be
+  // intercepted by Facebook's floating overlay and cause false errors.
   await textbox.fill(caption);
 
   await page.waitForTimeout(
@@ -824,6 +841,7 @@ async function postOne(
   success: boolean;
   testStopped: boolean;
   blocked: boolean;
+  skipped: boolean;
 }> {
   console.log(
     "\n------------------------------------------"
@@ -894,8 +912,13 @@ async function postOne(
     return {
       success: false,
       testStopped: false,
-      blocked: true
+      blocked: true,
+      skipped: true
     };
+  }
+
+  if (access.status === "unknown") {
+    throw new Error(access.reason);
   }
 
   /*
@@ -946,6 +969,7 @@ async function postOne(
       success: false,
       testStopped: true,
       blocked: false,
+      skipped: false,
     };
   }
 
@@ -962,6 +986,7 @@ async function postOne(
     success: true,
     testStopped: false,
     blocked: false,
+    skipped: false,
   };
 }
 
@@ -1351,76 +1376,21 @@ async function main(): Promise<void> {
         );
       }
     } catch (error) {
-      /*
-       * Nếu lỗi thực chất là Page không có composer/quyền đăng:
-       * ghi block + tăng state + tiếp tục group kế tiếp.
-       */
-      if (
-        isBlockedLikeError(error)
-      ) {
-        const reason =
-          error instanceof Error
-            ? error.message
-            : String(error);
-
-        console.log(
-          `🚫 Xác định group bị block: ${reason}`
-        );
-
-        addBlockedGroup(
-          item.group,
-          reason
-        );
-
-        state.nextGroupIndex =
-          item.groupIndex + 1;
-
-        writeJson(
-          STATE_FILE,
-          state
-        );
-
-        console.log(
-          `⏭️ Bỏ qua group ${item.groupIndex + 1}, tiếp tục group kế tiếp.`
-        );
-
-        continue;
-      }
-
-      /*
-       * Các lỗi khác:
-       * - Không pause/dừng toàn bộ chương trình.
-       * - Ghi nhận group hiện tại là lỗi.
-       * - Chuyển sang group kế tiếp.
-       */
+      // Technical/UI/network errors are diagnostic events, NOT proof
+      // that the group blocks Pages. Keep them out of blocked-groups.json.
       console.error(
-        `\n❌ Lỗi tại bài ${item.index} - group ${item.groupIndex + 1}`
+        `\n⚠️ Lỗi tạm thời tại bài ${item.index} - group ${item.groupIndex + 1}`
       );
-
       console.error(error);
+      recordPostingError(item.group, error);
 
-      const reason =
-        error instanceof Error
-          ? error.message
-          : String(error);
-
-      addBlockedGroup(
-        item.group,
-        `Lỗi khi đăng bài: ${reason}`
-      );
-
-      state.nextGroupIndex =
-        item.groupIndex + 1;
-
-      writeJson(
-        STATE_FILE,
-        state
-      );
-
+      // Advance this run so one broken group does not stop the batch.
+      // It remains eligible for a future batch because it is not blocked.
+      state.nextGroupIndex = item.groupIndex + 1;
+      writeJson(STATE_FILE, state);
       console.log(
-        `⏭️ Bỏ qua group ${item.groupIndex + 1}, tiếp tục group kế tiếp.`
+        `↪️ Tạm bỏ qua group ${item.groupIndex + 1}; group vẫn được giữ để thử lại ở vòng sau.`
       );
-
       continue;
     }
   }

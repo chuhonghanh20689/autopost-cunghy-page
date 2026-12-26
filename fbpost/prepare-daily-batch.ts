@@ -220,6 +220,20 @@ function loadPostingState(): PostingState {
   );
 }
 
+function isConfirmedPermanentBlock(reason: string): boolean {
+  const value = reason.toLowerCase();
+  return [
+    "facebook báo tài khoản/page không thể đăng bài",
+    "facebook báo không được phép đăng bài",
+    "group chỉ cho admin đăng bài",
+    "group chỉ cho quản trị viên đăng bài",
+    "group đang hạn chế quyền đăng bài",
+    "tài khoản/page không có quyền đăng bài",
+    "group không cho page đăng bài",
+    "facebook báo page không thể đăng bài"
+  ].some((phrase) => value.includes(phrase));
+}
+
 function loadBlockedGroups(): BlockedGroup[] {
   if (!fs.existsSync(BLOCKED_GROUPS_FILE)) {
     return [];
@@ -444,9 +458,19 @@ async function main(): Promise<void> {
   const blockedGroups =
     loadBlockedGroups();
 
+  // Legacy block records are retained for audit, but only explicit
+  // Facebook permission messages remain active exclusions. Old
+  // "composer not found" and Playwright errors are eligible again.
+  const activeBlockedGroups = blockedGroups.filter((group) =>
+    isConfirmedPermanentBlock(group.reason)
+  );
+
+  const ignoredLegacyBlocks = blockedGroups.length - activeBlockedGroups.length;
+  console.log(`🧾 Block lịch sử không đủ bằng chứng nên cho phép kiểm tra lại: ${ignoredLegacyBlocks}`);
+
   const blockedUrls =
     new Set(
-      blockedGroups.map(
+      activeBlockedGroups.map(
         (group) => group.url
       )
     );
@@ -514,7 +538,7 @@ async function main(): Promise<void> {
       );
 
       console.log(
-        `🚫 Group bị block: ${blockedGroups.length}`
+        `🚫 Group bị xác nhận không có quyền đăng: ${activeBlockedGroups.length}`
       );
 
       return;
@@ -546,7 +570,7 @@ async function main(): Promise<void> {
     ];
 
   console.log(
-    `\n🚫 Group bị block: ${blockedGroups.length}`
+    `\n🚫 Group bị xác nhận không có quyền đăng: ${activeBlockedGroups.length}`
   );
 
   console.log(

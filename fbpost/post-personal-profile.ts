@@ -2,7 +2,7 @@ import { chromium, BrowserContext, Locator, Page } from "@playwright/test";
 import fs from "fs";
 import path from "path";
 
-const FILE_VERSION = "PAGE_POST_V11_MAYBE_LATER_FIXED_2026-09-17";
+const FILE_VERSION = "PAGE_POST_V13_COMPOSER_READINESS_GUARD_2026-12-25";
 
 type Caption = {
   keyword: string;
@@ -54,6 +54,9 @@ const CAMPAIGN_CONFIG_FILE = path.join(
 );
 const TEST_MODE = false;
 const ACTION_TIMEOUT = 15_000;
+
+// Number of image files successfully handed to the active composer chooser.
+let composerSelectedImageCount = 0;
 
 /*
  * Cùng profile Facebook đang dùng cho project hiện tại.
@@ -289,133 +292,173 @@ async function findVisibleText(
    FACEBOOK PAGE COMPOSER
 ============================================================ */
 
-async function dismissCustomerChatPopup(page: Page): Promise<void> {
-  /* V9: Facebook's "Chat directly with customers" popup is sometimes
-     rendered outside the dialog subtree Playwright initially sees.
-     Therefore the primary action is now a GLOBAL visible BUTTON search
-     for the exact text "Not now". We deliberately target actual button /
-     role=button elements before falling back to text nodes. */
-  const deadline = Date.now() + 15_000;
+async function isCustomerChatPopupVisible(page: Page): Promise<boolean> {
+  const titles = [
+    "Speak with people directly",
+    "Chat directly with customers"
+  ];
 
-  while (Date.now() < deadline) {
-    const titleVisible = await page
-      .getByText('Chat directly with customers', { exact: true })
-      .last()
-      .isVisible()
-      .catch(() => false);
+  for (const title of titles) {
+    const matches = page.getByText(title, { exact: true });
+    const count = await matches.count().catch(() => 0);
 
-    if (!titleVisible) return;
-
-    console.log('⚠️ Customer chat popup detected → bắt buộc click "Not now".');
-
-    // 1) FIRST: actual <button> elements with exact visible "Not now".
-    const buttonCandidates: Locator[] = [
-      page.locator('button').filter({ hasText: /^Not now$/i }),
-      page.locator('[role="button"]').filter({ hasText: /^Not now$/i }),
-      page.getByRole('button', { name: /^Not now$/i })
-    ];
-
-    let clicked = false;
-
-    for (const candidate of buttonCandidates) {
-      const count = await candidate.count().catch(() => 0);
-      for (let i = 0; i < count; i++) {
-        const el = candidate.nth(i);
-        if (!(await el.isVisible().catch(() => false))) continue;
-
-        console.log('➡️ Click đúng nút "Not now"...');
-        await el.scrollIntoViewIfNeeded().catch(() => {});
-
-        try {
-          await el.click({ timeout: ACTION_TIMEOUT, force: true });
-          clicked = true;
-        } catch {
-          // Try a DOM click below; Facebook can temporarily intercept Playwright's click.
-          await el.evaluate((node) => (node as HTMLElement).click()).catch(() => {});
-          clicked = true;
-        }
-
-        await page.waitForTimeout(1_000);
-
-        const stillVisible = await page
-          .getByText('Chat directly with customers', { exact: true })
-          .last()
-          .isVisible()
-          .catch(() => false);
-
-        if (!stillVisible) {
-          console.log('✅ Đã đóng customer chat popup bằng Not now.');
-          return;
-        }
+    for (let index = count - 1; index >= 0; index--) {
+      if (await matches.nth(index).isVisible().catch(() => false)) {
+        return true;
       }
     }
-
-    // 2) SECOND: visible exact text "Not now" (some FB builds use a div/span).
-    if (!clicked) {
-      const textCandidates = page.getByText('Not now', { exact: true });
-      const count = await textCandidates.count().catch(() => 0);
-
-      for (let i = 0; i < count; i++) {
-        const el = textCandidates.nth(i);
-        if (!(await el.isVisible().catch(() => false))) continue;
-
-        console.log('➡️ Click text "Not now"...');
-        await el.scrollIntoViewIfNeeded().catch(() => {});
-        await el.click({ timeout: ACTION_TIMEOUT, force: true }).catch(async () => {
-          await el.evaluate((node) => (node as HTMLElement).click()).catch(() => {});
-        });
-        await page.waitForTimeout(1_000);
-
-        const stillVisible = await page
-          .getByText('Chat directly with customers', { exact: true })
-          .last()
-          .isVisible()
-          .catch(() => false);
-
-        if (!stillVisible) {
-          console.log('✅ Đã đóng customer chat popup bằng Not now.');
-          return;
-        }
-      }
-    }
-
-    // 3) THIRD: X button of the actual popup.
-    const closeCandidates: Locator[] = [
-      page.locator('[aria-label="Close"]'),
-      page.locator('[aria-label="Đóng"]'),
-      page.locator('button[title="Close"]'),
-      page.locator('button[title="Đóng"]')
-    ];
-
-    for (const candidate of closeCandidates) {
-      const count = await candidate.count().catch(() => 0);
-      for (let i = 0; i < count; i++) {
-        const el = candidate.nth(i);
-        if (!(await el.isVisible().catch(() => false))) continue;
-
-        console.log('⚠️ Không click được Not now → click X của popup.');
-        await el.click({ timeout: ACTION_TIMEOUT, force: true }).catch(async () => {
-          await el.evaluate((node) => (node as HTMLElement).click()).catch(() => {});
-        });
-        await page.waitForTimeout(1_000);
-
-        const stillVisible = await page
-          .getByText('Chat directly with customers', { exact: true })
-          .last()
-          .isVisible()
-          .catch(() => false);
-
-        if (!stillVisible) return;
-      }
-    }
-
-    // 4) FINAL fallback.
-    await page.keyboard.press('Escape').catch(() => {});
-    await page.waitForTimeout(800);
   }
 
+  return false;
+}
+
+async function dismissCustomerChatPopup(page: Page): Promise<void> {
+  const popupTitles = [
+    "Speak with people directly",
+    "Chat directly with customers"
+  ];
+
+  const findVisibleTitle = async (): Promise<Locator | null> => {
+    for (const text of popupTitles) {
+      const matches = page.getByText(text, { exact: true });
+      const count = await matches.count().catch(() => 0);
+      for (let i = count - 1; i >= 0; i--) {
+        const item = matches.nth(i);
+        if (await item.isVisible().catch(() => false)) return item;
+      }
+    }
+    return null;
+  };
+
+  const popupDeadline = Date.now() + 10_000;
+  let title = await findVisibleTitle();
+  while (!title && Date.now() < popupDeadline) {
+    await page.waitForTimeout(250);
+    title = await findVisibleTitle();
+  }
+  if (!title) return;
+
+  console.log('⚠️ Facebook customer-chat popup is visible. Closing it before continuing.');
+
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    title = await findVisibleTitle();
+    if (!title) {
+      console.log('✅ Popup đã đóng.');
+      return;
+    }
+
+    // The actual Facebook control is a SPAN inside nested DIVs (not a button).
+    // Once the popup title is confirmed visible, target the exact visible text;
+    // do not rely on a brittle ancestor-depth test.
+    const notNow = page.locator("span").filter({ hasText: /^Not now$/i });
+    const count = await notNow.count().catch(() => 0);
+
+    for (let i = count - 1; i >= 0; i--) {
+      const target = notNow.nth(i);
+      if (!(await target.isVisible().catch(() => false))) continue;
+
+      const exactText = await target.evaluate(
+        el => (el.textContent || "").trim().toLowerCase() === "not now"
+      ).catch(() => false);
+      if (!exactText) continue;
+
+      console.log(`🖱️ Click SPAN "Not now" (lần ${attempt}/5).`);
+      await target.scrollIntoViewIfNeeded().catch(() => {});
+      const box = await target.boundingBox().catch(() => null);
+
+      // Try a normal trusted click first, then force click, then mouse coordinates.
+      await target.click({ timeout: 2_500 }).catch(async () => {
+        await target.click({ timeout: 2_500, force: true }).catch(() => {});
+      });
+
+      await page.waitForTimeout(800);
+      if (!(await findVisibleTitle())) {
+        console.log('✅ Popup đã đóng bằng "Not now".');
+        return;
+      }
+
+      if (box) {
+        await page.mouse.click(
+          box.x + box.width / 2,
+          box.y + box.height / 2
+        ).catch(() => {});
+        await page.waitForTimeout(800);
+        if (!(await findVisibleTitle())) {
+          console.log('✅ Popup đã đóng bằng tọa độ của "Not now".');
+          return;
+        }
+      }
+
+      // Some Meta UI versions bind the handler to a wrapping DIV rather than
+      // the SPAN. Walk a few ancestors and click the smallest visible wrapper
+      // whose text is exactly the Not now action.
+      for (let depth = 1; depth <= 5; depth++) {
+        const wrapper = target.locator(`xpath=${"..".repeat(depth)}`);
+        const wrapperVisible = await wrapper.isVisible().catch(() => false);
+        if (!wrapperVisible) continue;
+        const wrapperText = await wrapper.evaluate(
+          el => (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase()
+        ).catch(() => "");
+        if (wrapperText !== "not now") continue;
+
+        await wrapper.click({ timeout: 2_000, force: true }).catch(() => {});
+        await page.waitForTimeout(700);
+        if (!(await findVisibleTitle())) {
+          console.log('✅ Popup đã đóng bằng wrapper của "Not now".');
+          return;
+        }
+      }
+    }
+
+    // Last-resort safe dismissal: click the popup's own top-right close X.
+    // The popup title is still visible, and the coordinate is calculated from
+    // the smallest ancestor containing title + both action labels.
+    title = await findVisibleTitle();
+    if (title) {
+      const popupRect = await title.evaluate((el) => {
+        let node: HTMLElement | null = el as HTMLElement;
+        for (let depth = 0; node && depth < 40; depth++, node = node.parentElement) {
+          const text = (node.innerText || "").replace(/\s+/g, " ").toLowerCase();
+          if (
+            text.includes("not now") &&
+            text.includes("add button") &&
+            (text.includes("speak with people directly") ||
+             text.includes("chat directly with customers"))
+          ) {
+            const r = node.getBoundingClientRect();
+            if (r.width > 300 && r.height > 200) {
+              return { x: r.x, y: r.y, width: r.width, height: r.height };
+            }
+          }
+        }
+        return null;
+      }).catch(() => null);
+
+      if (popupRect) {
+        console.log('↪️ "Not now" chưa đóng popup; thử nút X của chính popup.');
+        await page.mouse.click(
+          popupRect.x + popupRect.width - 36,
+          popupRect.y + 32
+        ).catch(() => {});
+        await page.waitForTimeout(900);
+        if (!(await findVisibleTitle())) {
+          console.log('✅ Popup đã đóng bằng nút X.');
+          return;
+        }
+      }
+    }
+
+    await page.waitForTimeout(500);
+  }
+
+  const screenshotPath = path.join(
+    DATA_DIR,
+    `customer-chat-popup-stuck-${Date.now()}.png`
+  );
+  await page.screenshot({ path: screenshotPath, fullPage: false }).catch(() => {});
+
   throw new Error(
-    'Facebook popup "Chat directly with customers" vẫn còn sau khi đã thử click Not now.'
+    `Popup Facebook vẫn còn sau 5 lần thử đóng. Đã dừng để tránh thao tác lên composer khi popup đang che. Debug: ${screenshotPath}`
   );
 }
 
@@ -423,29 +466,63 @@ async function dismissCustomerChatPopupRepeated(
   page: Page,
   attempts = 5
 ): Promise<void> {
+  /*
+   * IMPORTANT FIX:
+   * Facebook often leaves hidden/duplicate copies of the popup title in the
+   * DOM after navigation or re-render. Checking only locator.last() can inspect
+   * a hidden copy and incorrectly conclude that no popup is visible, even
+   * while the real popup is covering the composer.
+   *
+   * Scan EVERY matching title and return true if ANY one is visible.
+   */
+  const popupIsVisible = async (): Promise<boolean> => {
+    const titles = [
+      "Speak with people directly",
+      "Chat directly with customers"
+    ];
+
+    for (const title of titles) {
+      const matches = page.getByText(title, { exact: true });
+      const count = await matches.count().catch(() => 0);
+
+      for (let index = count - 1; index >= 0; index--) {
+        const candidate = matches.nth(index);
+        if (await candidate.isVisible().catch(() => false)) {
+          return true;
+        }
+      }
+    }
+
+    return false;
+  };
+
   for (let i = 0; i < attempts; i++) {
-    const visible = await page
-      .getByText("Chat directly with customers", { exact: true })
-      .last()
-      .isVisible()
-      .catch(() => false);
+    const visibleBefore = await popupIsVisible();
+    if (!visibleBefore) return;
 
-    if (!visible) return;
+    console.log(
+      `🔄 Phát hiện popup customer-chat đang HIỂN THỊ. Xử lý lần ${i + 1}/${attempts}...`
+    );
 
-    console.log(`🔄 Xử lý customer chat popup lần ${i + 1}/${attempts}...`);
     await dismissCustomerChatPopup(page);
     await page.waitForTimeout(500);
+
+    if (!(await popupIsVisible())) {
+      console.log("✅ Đã xác nhận popup biến mất khỏi giao diện.");
+      return;
+    }
   }
 
-  const visible = await page
-    .getByText("Chat directly with customers", { exact: true })
-    .last()
-    .isVisible()
-    .catch(() => false);
+  if (await popupIsVisible()) {
+    const screenshotPath = path.join(
+      DATA_DIR,
+      `customer-chat-popup-still-visible-${Date.now()}.png`
+    );
+    await page.screenshot({ path: screenshotPath, fullPage: false }).catch(() => {});
 
-  if (visible) {
     throw new Error(
-      'Không thể đóng popup "Chat directly with customers" sau nhiều lần thử.'
+      `Facebook vẫn hiển thị popup gợi ý chat sau ${attempts} lần thử. ` +
+      `Đã dừng để không thao tác xuyên qua popup. Debug: ${screenshotPath}`
     );
   }
 }
@@ -455,18 +532,17 @@ async function getComposerDialog(
   page: Page
 ): Promise<Locator | null> {
   /*
-   * Facebook có thể có nhiều dialog cùng lúc.
-   * TUYỆT ĐỐI không coi mọi dialog có textbox là composer,
-   * vì popup Chat / Messenger cũng có thể chứa textbox.
+   * Facebook có HAI kiểu composer:
+   * 1) Modal [role="dialog"] trên trang Page.
+   * 2) Full-page composer tại /post/create (không có role="dialog").
    *
-   * Chỉ nhận dialog có dấu hiệu rõ ràng của luồng tạo bài:
-   * Create a post / What's on your mind / Post settings / Post preview
-   * hoặc có nút Post/Đăng của composer.
+   * Bản cũ chỉ nhận kiểu 1 nên khi Facebook điều hướng sang
+   * facebook.com/post/create, code click thành công nhưng vẫn báo
+   * "không mở Create post dialog". Ở kiểu 2, dùng BODY làm scope
+   * composer, nhưng CHỈ khi URL đúng /post/create và có dấu hiệu UI
+   * tạo bài viết; không dùng body trên feed bình thường.
    */
   await dismissCustomerChatPopupRepeated(page);
-
-  const dialogs = page.locator('[role="dialog"]');
-  const count = await dialogs.count();
 
   const composerTexts = [
     "Create a post",
@@ -476,8 +552,14 @@ async function getComposerDialog(
     "Post settings",
     "Cài đặt bài viết",
     "Post preview",
-    "Xem trước bài viết"
+    "Xem trước bài viết",
+    "Uploaded media",
+    "Add photos or videos",
+    "Preview"
   ];
+
+  const dialogs = page.locator('[role="dialog"]');
+  const count = await dialogs.count();
 
   for (let i = count - 1; i >= 0; i--) {
     const dialog = dialogs.nth(i);
@@ -488,12 +570,12 @@ async function getComposerDialog(
 
     const text = await dialog.innerText().catch(() => "");
 
-    if (/Chat directly with customers/i.test(text)) {
+    if (/Chat directly with customers|Speak with people directly/i.test(text)) {
       continue;
     }
 
     const hasComposerText = composerTexts.some((value) =>
-      text.includes(value)
+      text.toLowerCase().includes(value.toLowerCase())
     );
 
     const hasPostButton =
@@ -506,6 +588,27 @@ async function getComposerDialog(
 
     if (hasComposerText || hasPostButton > 0) {
       return dialog;
+    }
+  }
+
+  // Facebook's current Page flow can be a dedicated full-page route.
+  // That page intentionally has no [role="dialog"] wrapper.
+  if (/facebook\.com\/post\/create/i.test(page.url())) {
+    const body = page.locator("body");
+    const bodyText = await body.innerText().catch(() => "");
+    const hasFullPageComposer = [
+      "Create post",
+      "Create a post",
+      "Uploaded media",
+      "Add photos or videos",
+      "Preview",
+      "What's on your mind?"
+    ].some((value) =>
+      bodyText.toLowerCase().includes(value.toLowerCase())
+    );
+
+    if (hasFullPageComposer) {
+      return body;
     }
   }
 
@@ -630,8 +733,18 @@ async function openComposer(
     await page.waitForTimeout(300);
   }
 
+  const debugPath = path.join(
+    DATA_DIR,
+    `composer-not-detected-${Date.now()}.png`
+  );
+  await page.screenshot({ path: debugPath, fullPage: false }).catch(() => {});
+  const visibleText = (await page.locator("body").innerText().catch(() => ""))
+    .replace(/\\s+/g, " ")
+    .slice(0, 900);
+
   throw new Error(
-    "Facebook đã click composer nhưng không mở Create post dialog."
+    `Facebook đã click composer nhưng không nhận diện được giao diện tạo bài. ` +
+    `URL=${page.url()}. VisibleText=${visibleText}. Debug=${debugPath}`
   );
 }
 
@@ -788,172 +901,379 @@ async function dismissComposerSuggestions(
 async function findPhotoVideoButton(
   page: Page
 ): Promise<Locator | null> {
-  const dialog =
-    await getComposerDialog(page);
+  const dialog = await getComposerDialog(page);
 
-  if (!dialog) {
-    return null;
-  }
+  // Facebook Page có nhiều biến thể giao diện: nút có thể nằm trong
+  // composer dialog hoặc được render ở một lớp khác bên ngoài dialog.
+  const roots: Locator[] = dialog
+    ? [dialog, page.locator("body")]
+    : [page.locator("body")];
 
   const selectors = [
-    '[aria-label*="Photo/video"]',
-    '[aria-label*="Photo / video"]',
-    '[aria-label*="Ảnh/video"]',
-    '[aria-label*="Ảnh / video"]'
+    '[aria-label*="Photo/video" i]',
+    '[aria-label*="Photo / video" i]',
+    '[aria-label*="Add photos/videos" i]',
+    '[aria-label*="Ảnh/video" i]',
+    '[aria-label*="Ảnh / video" i]',
+    '[aria-label*="Ảnh và video" i]',
+    '[data-testid*="media"]',
+    '[role="button"]'
   ];
 
-  for (const selector of selectors) {
-    const locator =
-      dialog
-        .locator(selector)
-        .last();
+  for (const root of roots) {
+    for (const selector of selectors) {
+      const locators = root.locator(selector);
+      const count = await locators.count().catch(() => 0);
 
-    if (
-      await locator
-        .isVisible()
-        .catch(() => false)
-    ) {
-      return locator;
-    }
-  }
+      for (let i = count - 1; i >= 0; i--) {
+        const locator = locators.nth(i);
+        if (!(await locator.isVisible().catch(() => false))) continue;
 
-  const textLocators = [
-    dialog.getByText(
-      /Photo\/video/i
-    ).last(),
-    dialog.getByText(
-      /Ảnh\/video/i
-    ).last()
-  ];
+        const aria = await locator.getAttribute("aria-label").catch(() => "") ?? "";
+        const title = await locator.getAttribute("title").catch(() => "") ?? "";
+        const text = await locator.innerText().catch(() => "");
+        const description = `${aria} ${title} ${text}`;
 
-  for (const locator of textLocators) {
-    if (
-      await locator
-        .isVisible()
-        .catch(() => false)
-    ) {
-      return locator;
+        if (/photo\s*\/?\s*video|add photos|photos?\s+and\s+videos?|ảnh\s*\/?\s*video|ảnh\s+và\s+video/i.test(description)) {
+          return locator;
+        }
+      }
     }
   }
 
   return null;
 }
 
+async function getVisibleComposerImageCount(page: Page, expectedCount: number): Promise<number> {
+  const composer = await getComposerDialog(page);
+  if (!composer) return 0;
+
+  const countValidImages = async (root: Locator): Promise<number> => {
+    // Facebook may render uploaded thumbnails as <img>, role=img, or CSS
+    // background-image tiles. Count only visible, loaded image-like elements.
+    return root.evaluate((container) => {
+      const visible = (el: Element): boolean => {
+        const rect = el.getBoundingClientRect();
+        const style = window.getComputedStyle(el);
+        return rect.width >= 55 && rect.height >= 55 &&
+          style.display !== "none" && style.visibility !== "hidden" &&
+          Number(style.opacity || 1) > 0;
+      };
+
+      const candidates = Array.from(container.querySelectorAll(
+        'img, [role="img"], [style*="background-image"]'
+      ));
+
+      const unique = new Set<Element>();
+      for (const el of candidates) {
+        if (!visible(el)) continue;
+        if (el instanceof HTMLImageElement && el.naturalWidth <= 0) continue;
+        const style = window.getComputedStyle(el);
+        const hasBackground = style.backgroundImage && style.backgroundImage !== "none";
+        if (el instanceof HTMLImageElement || el.getAttribute("role") === "img" || hasBackground) {
+          unique.add(el);
+        }
+      }
+      return unique.size;
+    }).catch(() => 0);
+  };
+
+  // Full-page composer: use the Uploaded media heading as the anchor, never
+  // count unrelated Page/feed/avatar images elsewhere in BODY.
+  const uploadedHeading = composer.getByText("Uploaded media", { exact: true }).last();
+  const uploadedHeadingVisible = await uploadedHeading.isVisible().catch(() => false);
+  if (uploadedHeadingVisible) {
+    let bestScopedCount = 0;
+
+    for (let depth = 1; depth <= 12; depth++) {
+      const section = uploadedHeading.locator(`xpath=${"..".repeat(depth)}`);
+      if (!(await section.isVisible().catch(() => false))) continue;
+
+      const count = await countValidImages(section);
+      if (count > bestScopedCount && count <= 20) bestScopedCount = count;
+      if (count >= expectedCount && count <= 20) return count;
+    }
+
+    // Fallback: Facebook sometimes stores uploaded files on the composer
+    // file input while drawing thumbnails with non-img React components.
+    // The heading confirms we are in the media stage; inspect image files only.
+    const attachedCount = await composer.locator('input[type="file"]').evaluateAll((inputs) => {
+      let maximum = 0;
+      for (const node of inputs) {
+        const input = node as HTMLInputElement;
+        const files = Array.from(input.files || []);
+        const imageFiles = files.filter(file =>
+          file.type.startsWith("image/") || /\\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(file.name)
+        );
+        maximum = Math.max(maximum, imageFiles.length);
+      }
+      return maximum;
+    }).catch(() => 0);
+
+    return Math.max(bestScopedCount, attachedCount);
+  }
+
+  // Do not count all images in BODY if the Uploaded media grid cannot be
+  // identified. Returning 0 is safer than falsely reporting 13/8.
+  if (/facebook\.com\/post\/create/i.test(page.url())) return 0;
+
+  return countValidImages(composer);
+}
+
+async function waitForComposerImages(
+  page: Page,
+  expectedCount: number,
+  timeoutMs = 90_000
+): Promise<void> {
+  const deadline = Date.now() + timeoutMs;
+  let stableSamples = 0;
+  let lastCount = -1;
+  let readinessSamples = 0;
+
+  while (Date.now() < deadline) {
+    await dismissCustomerChatPopupRepeated(page, 2);
+
+    const composer = await getComposerDialog(page);
+    if (!composer) {
+      await page.waitForTimeout(500);
+      continue;
+    }
+
+    const count = await getVisibleComposerImageCount(page, expectedCount);
+    if (count >= expectedCount) {
+      stableSamples = count === lastCount ? stableSamples + 1 : 1;
+      lastCount = count;
+
+      if (stableSamples >= 3) {
+        console.log(`✅ Đã xác nhận ${count}/${expectedCount} ảnh thumbnail trong composer (ổn định 3 lần).`);
+        return;
+      }
+    } else {
+      stableSamples = 0;
+      lastCount = count;
+    }
+
+    /*
+     * Facebook /post/create sometimes renders uploaded media through React
+     * tiles that expose neither <img> nor role=img to Playwright. In that case,
+     * use a strict UI-readiness fallback:
+     *  - setFiles succeeded for exactly the expected number of images;
+     *  - the Uploaded media section is visible;
+     *  - the Preview pane is visible;
+     *  - the actual Post button is visible and enabled.
+     *
+     * This matches the user's screenshot: the media tiles and Preview are
+     * rendered and the blue Post button is active. Never rely on setFiles alone.
+     */
+    const uploadedHeading = composer.getByText("Uploaded media", { exact: true }).last();
+    const uploadedVisible = await uploadedHeading.isVisible().catch(() => false);
+    const previewVisible = await composer.getByText("Preview", { exact: true })
+      .last().isVisible().catch(() => false);
+    const postButton = await findPostButton(page);
+    const postEnabled = !!postButton &&
+      await postButton.isVisible().catch(() => false) &&
+      await postButton.isEnabled().catch(() => false);
+
+    const selectionMatches = composerSelectedImageCount === expectedCount;
+
+    if (
+      selectionMatches &&
+      uploadedVisible &&
+      previewVisible &&
+      postEnabled
+    ) {
+      readinessSamples++;
+      if (readinessSamples >= 3) {
+        console.log(
+          `✅ Facebook composer đã sẵn sàng: đã chọn ${composerSelectedImageCount}/${expectedCount} file, Uploaded media + Preview hiển thị, nút Post đang bật.`
+        );
+        return;
+      }
+    } else {
+      readinessSamples = 0;
+    }
+
+    if (count > 0) {
+      console.log(`⏳ Facebook đang xử lý ảnh: thumbnail ${count}/${expectedCount}; readiness ${readinessSamples}/3...`);
+    } else if (selectionMatches && uploadedVisible) {
+      console.log(`⏳ Đã chọn đủ ${expectedCount} file; đang chờ Facebook render Preview và bật Post...`);
+    }
+
+    await page.waitForTimeout(1_000);
+  }
+
+  const finalCount = await getVisibleComposerImageCount(page, expectedCount);
+  const screenshotPath = path.join(DATA_DIR, `upload-preview-incomplete-${Date.now()}.png`);
+  await page.screenshot({ path: screenshotPath, fullPage: false }).catch(() => {});
+
+  throw new Error(
+    `CHƯA XÁC NHẬN ĐỦ ẢNH: cần ${expectedCount}, thumbnail=${finalCount}, ` +
+    `file chooser=${composerSelectedImageCount}, không thấy đủ điều kiện Uploaded media + Preview + Post enabled. ` +
+    `Không bấm Post để tránh đăng thiếu ảnh. Debug: ${screenshotPath}`
+  );
+}
+
 async function uploadImages(
   page: Page,
   imagePaths: string[]
 ): Promise<void> {
-  if (
-    imagePaths.length === 0
-  ) {
-    throw new Error(
-      "Bài này không có ảnh."
-    );
+  if (imagePaths.length === 0) {
+    throw new Error("Bài này không có ảnh.");
   }
 
-  for (
-    const imagePath of imagePaths
-  ) {
-    if (
-      !fs.existsSync(imagePath)
-    ) {
-      throw new Error(
-        `Không tìm thấy ảnh:\n${imagePath}`
-      );
+  for (const imagePath of imagePaths) {
+    if (!fs.existsSync(imagePath)) {
+      throw new Error(`Không tìm thấy ảnh:\n${imagePath}`);
     }
   }
 
-  console.log(
-    `🖼️ Upload ${imagePaths.length} ảnh...`
-  );
+  await dismissCustomerChatPopupRepeated(page, 5);
 
-  const button =
-    await findPhotoVideoButton(
-      page
-    );
-
-  if (!button) {
-    throw new Error(
-      "Không tìm thấy nút Photo/video."
-    );
+  const composer = await getComposerDialog(page);
+  if (!composer) {
+    throw new Error("Không tìm thấy Create post composer trước khi upload ảnh.");
   }
 
-  /*
-   * Bắt filechooser trước khi click.
-   */
-  const chooserPromise =
-    page
-      .waitForEvent(
-        "filechooser",
-        {
-          timeout:
-            ACTION_TIMEOUT
+  console.log(`🖼️ Chuẩn bị upload ${imagePaths.length} ảnh.`);
+  composerSelectedImageCount = 0;
+
+  // Record current inputs. Never blindly use the first global file input:
+  // Facebook may have unrelated profile/photo inputs elsewhere on the Page.
+  const allInputsBefore = page.locator('input[type="file"]');
+  const beforeCount = await allInputsBefore.count().catch(() => 0);
+
+  const mediaButton = await findPhotoVideoButton(page);
+  if (!mediaButton) {
+    // Only allow a pre-mounted input if it is inside the actual composer,
+    // accepts images, and supports multiple files.
+    const scoped = composer.locator('input[type="file"][accept*="image" i][multiple]');
+    const scopedCount = await scoped.count().catch(() => 0);
+    if (scopedCount !== 1) {
+      throw new Error(
+        `Không tìm thấy nút Photo/video và cũng không có đúng 1 image input multiple trong composer (tìm thấy ${scopedCount}). Dừng, không đăng bài.`
+      );
+    }
+
+    await scoped.setInputFiles(imagePaths, { timeout: ACTION_TIMEOUT });
+    const attached = await scoped.evaluate((el) => {
+      return Array.from((el as HTMLInputElement).files || []).map((f) => f.name);
+    }).catch(() => []);
+    if (attached.length !== imagePaths.length) {
+      throw new Error(`File input chỉ nhận ${attached.length}/${imagePaths.length} ảnh.`);
+    }
+    composerSelectedImageCount = attached.length;
+  } else {
+    // Open the actual media control first so the resulting chooser/input
+    // belongs to the post composer, not another Page feature.
+    const chooserPromise = page.waitForEvent("filechooser", {
+      timeout: 8_000
+    }).catch(() => null);
+
+    await mediaButton.click({ timeout: ACTION_TIMEOUT });
+    const chooser = await chooserPromise;
+
+    if (chooser) {
+      await chooser.setFiles(imagePaths);
+      composerSelectedImageCount = imagePaths.length;
+      console.log(`✅ Đã gửi ${imagePaths.length} ảnh qua file chooser của composer.`);
+    } else {
+      // Facebook sometimes mounts a hidden file input without emitting
+      // filechooser. Prefer a newly-created image input after the media click.
+      const deadline = Date.now() + 8_000;
+      let candidate: Locator | null = null;
+
+      while (Date.now() < deadline && !candidate) {
+        // First choice: image input physically inside the composer.
+        const scopedInputs = composer.locator('input[type="file"][accept*="image" i]');
+        const scopedCount = await scopedInputs.count().catch(() => 0);
+
+        for (let i = scopedCount - 1; i >= 0; i--) {
+          const input = scopedInputs.nth(i);
+          const multiple = await input.getAttribute("multiple").catch(() => null);
+          if (multiple !== null || scopedCount === 1) {
+            candidate = input;
+            break;
+          }
         }
-      )
-      .catch(
-        () => null
-      );
 
-  await button.click({
-    timeout:
-      ACTION_TIMEOUT
-  });
+        // Second choice: only an image input newly mounted after clicking
+        // Photo/video. Never fall back to an old global Page file input.
+        if (!candidate) {
+          const inputs = page.locator('input[type="file"]');
+          const count = await inputs.count().catch(() => 0);
 
-  const chooser =
-    await chooserPromise;
+          for (let i = count - 1; i >= beforeCount; i--) {
+            const input = inputs.nth(i);
+            const accept = (await input.getAttribute("accept").catch(() => "") ?? "").toLowerCase();
+            if (accept.includes("image")) {
+              candidate = input;
+              break;
+            }
+          }
+        }
 
-  if (chooser) {
-    await chooser.setFiles(
-      imagePaths
-    );
+        if (!candidate) await page.waitForTimeout(300);
+      }
 
-    console.log(
-      `✅ Đã gửi ${imagePaths.length} ảnh vào file chooser.`
-    );
+      if (!candidate) {
+        const screenshotPath = path.join(DATA_DIR, `image-input-not-found-${Date.now()}.png`);
+        await page.screenshot({ path: screenshotPath, fullPage: false }).catch(() => {});
+        throw new Error(
+          `Facebook không tạo image file input sau khi mở Photo/video. Đã dừng, không đăng bài. Debug: ${screenshotPath}`
+        );
+      }
 
-    await page.waitForTimeout(
-      5_000
-    );
+      await candidate.setInputFiles(imagePaths, { timeout: ACTION_TIMEOUT });
+      const attached = await candidate.evaluate((el) => {
+        return Array.from((el as HTMLInputElement).files || []).map((f) => f.name);
+      }).catch(() => []);
 
-    return;
+      if (attached.length !== imagePaths.length) {
+        throw new Error(
+          `Composer image input chỉ nhận ${attached.length}/${imagePaths.length} ảnh. Không tiếp tục đăng.`
+        );
+      }
+
+      composerSelectedImageCount = attached.length;
+      console.log(`✅ Đã gắn ${attached.length} file vào image input thuộc composer.`);
+    }
   }
 
-  /*
-   * Fallback input[type=file].
-   */
-  await page.waitForTimeout(
-    700
-  );
+  // Crucial: setting input files is NOT proof that Facebook finished rendering
+  // and attaching them. Wait for all visible thumbnails and require stability.
+  await waitForComposerImages(page, imagePaths.length, 90_000);
+}
 
-  const inputs =
-    page.locator(
-      'input[type="file"]'
-    );
+async function clickNextAfterUpload(
+  page: Page,
+  expectedImageCount: number
+): Promise<void> {
+  // Facebook can inject the customer-chat suggestion immediately after media
+  // thumbnails appear. Dismiss it BEFORE trying to click Next or continuing.
+  await dismissCustomerChatPopupRepeated(page, 5);
 
-  const inputCount =
-    await inputs.count();
+  // Re-verify attachments before navigating to the next composer stage.
+  await waitForComposerImages(page, expectedImageCount, 30_000);
 
-  if (inputCount > 0) {
-    await inputs
-      .last()
-      .setInputFiles(
-        imagePaths
-      );
-
-    console.log(
-      `✅ Đã gửi ${imagePaths.length} ảnh qua input[type=file].`
-    );
-
-    await page.waitForTimeout(
-      5_000
-    );
-
-    return;
+  const deadline = Date.now() + 12_000;
+  while (Date.now() < deadline) {
+    await dismissCustomerChatPopupRepeated(page, 2);
+    const next = await findNextButton(page);
+    if (next) {
+      console.log("➡️ Đã xác nhận đủ ảnh. Click Next...");
+      await next.click({ timeout: ACTION_TIMEOUT });
+      await page.waitForTimeout(1_000);
+      await waitForComposerImages(page, expectedImageCount, 30_000);
+      console.log("✅ Đã qua bước Next và vẫn xác nhận đủ ảnh.");
+      return;
+    }
+    await page.waitForTimeout(400);
   }
 
-  throw new Error(
-    "Facebook không mở file picker/file input để upload ảnh."
-  );
+  // Some Page composer variants do not have a Next step. Proceed only if
+  // the image previews remain visible and verified.
+  await waitForComposerImages(page, expectedImageCount, 15_000);
+  console.log("ℹ️ Giao diện composer không có Next; giữ nguyên bước hiện tại vì ảnh đã được xác nhận.");
 }
 
 /* ============================================================
@@ -1059,35 +1379,13 @@ async function findNextButton(
   return null;
 }
 
-async function clickNextAfterUpload(
-  page: Page
-): Promise<void> {
-  const deadline = Date.now() + 20_000;
-
-  while (Date.now() < deadline) {
-    const next = await findNextButton(page);
-    if (next) {
-      console.log("➡️ Ảnh đã upload. Click Next...");
-      await next.click({ timeout: ACTION_TIMEOUT });
-      await page.waitForTimeout(2_000);
-      console.log("✅ Đã click Next.");
-      return;
-    }
-    await page.waitForTimeout(500);
-  }
-
-  throw new Error(
-    "Không tìm thấy nút Next/Tiếp sau khi upload 4 ảnh."
-  );
-}
-
-
 /* ============================================================
    POST
    ============================================================ */
 
 async function publishPost(
-  page: Page
+  page: Page,
+  expectedImageCount: number
 ): Promise<void> {
   /*
    * IMPORTANT:
@@ -1110,9 +1408,11 @@ async function publishPost(
    */
 
   // ------------------------------------------------------------
-  // 1. PRE-CLICK: đảm bảo customer-chat popup không che nút Post.
+  // 1. PRE-CLICK: ensure popup is gone and all media is still attached.
+  // Never publish a text-only/partial post when images are expected.
   // ------------------------------------------------------------
   await dismissCustomerChatPopupRepeated(page, 5);
+  await waitForComposerImages(page, expectedImageCount, 30_000);
 
   let button: Locator | null = null;
   const buttonDeadline = Date.now() + 20_000;
@@ -1144,7 +1444,15 @@ async function publishPost(
       button = freshButton;
     }
 
-    console.log("🟦 Đã tìm thấy nút Post/Đăng. Đang click...");
+    await waitForComposerImages(page, expectedImageCount, 30_000);
+    // Reacquire after readiness checks because Facebook may re-render the footer.
+    const finalPostButton = await findPostButton(page);
+    if (!finalPostButton) {
+      throw new Error("Composer đã sẵn sàng nhưng không tìm thấy nút Post/Đăng hiển thị và bật.");
+    }
+    button = finalPostButton;
+
+    console.log(`🟦 Đã xác nhận composer sẵn sàng (${expectedImageCount} ảnh) và nút Post đang bật. Đang click đúng 1 lần...`);
     await button.scrollIntoViewIfNeeded().catch(() => {});
     await page.waitForTimeout(300);
 
@@ -1185,11 +1493,9 @@ async function publishPost(
      * dismissCustomerChatPopupRepeated() sẽ click "Not now"
      * và chờ popup biến mất.
      */
-    const chatPopupVisible = await page
-      .getByText("Chat directly with customers", { exact: true })
-      .last()
-      .isVisible()
-      .catch(() => false);
+    // Facebook Page's current popup is titled "Speak with people directly".
+    // Also support the older "Chat directly with customers" wording.
+    const chatPopupVisible = await isCustomerChatPopupVisible(page);
 
     if (chatPopupVisible) {
       console.log(
@@ -1277,6 +1583,16 @@ async function publishPost(
      * kịp bắt được chữ Posting.
      */
     if (!postingDetected && visibleDialogCount === 0) {
+      // A full-page composer has no [role=dialog]. A zero dialog count is
+      // therefore not sufficient proof of completion while the chat popup
+      // is still on screen.
+      if (await isCustomerChatPopupVisible(page)) {
+        console.log("⏳ Popup customer-chat vẫn đang hiển thị; tiếp tục xử lý, chưa kết luận đăng xong.");
+        await dismissCustomerChatPopupRepeated(page, 5);
+        chatPopupHandled = true;
+        continue;
+      }
+
       console.log("✅ Composer đã đóng sau khi click Post.");
       return;
     }
@@ -1496,6 +1812,10 @@ async function postOne(
     page
   );
 
+  // Facebook may display this suggestion immediately after the Page
+  // composer opens. Dismiss it before interacting with caption/media.
+  await dismissCustomerChatPopupRepeated(page);
+
   /*
    * Caption.
    */
@@ -1521,7 +1841,7 @@ async function postOne(
     images
   );
 
-  await clickNextAfterUpload(page);
+  await clickNextAfterUpload(page, images.length);
 
   await dismissCustomerChatPopupRepeated(page);
 
@@ -1548,7 +1868,8 @@ async function postOne(
   await dismissCustomerChatPopupRepeated(page);
 
   await publishPost(
-    page
+    page,
+    images.length
   );
 
   /*

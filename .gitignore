@@ -44,3 +44,6 @@ fbpost/data/personal-posting-state.json
 # Local/generated batch data
 # ==============================
 fbpost/data/daily-batch.json
+
+# Transient posting diagnostics
+fbpost/data/posting-errors.json
