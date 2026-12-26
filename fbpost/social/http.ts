@@ -7,8 +7,22 @@ export async function graphPost(
   const response = await fetch(url, { method: "POST", body });
   const json = await response.json().catch(() => ({})) as Record<string, unknown>;
   if (!response.ok || json.error) {
-    const error = json.error as { message?: string; type?: string; code?: number } | undefined;
-    throw new Error(`Meta API ${response.status}: ${error?.message || JSON.stringify(json)}`);
+    const error = json.error as {
+      message?: string; type?: string; code?: number; error_subcode?: number;
+      error_user_title?: string; error_user_msg?: string; fbtrace_id?: string;
+    } | undefined;
+    const details = error
+      ? [
+          error.message,
+          error.type ? `type=${error.type}` : "",
+          error.code !== undefined ? `code=${error.code}` : "",
+          error.error_subcode !== undefined ? `subcode=${error.error_subcode}` : "",
+          error.error_user_title ? `title=${error.error_user_title}` : "",
+          error.error_user_msg ? `user_msg=${error.error_user_msg}` : "",
+          error.fbtrace_id ? `fbtrace_id=${error.fbtrace_id}` : "",
+        ].filter(Boolean).join(" | ")
+      : JSON.stringify(json);
+    throw new Error(`Meta API ${response.status}: ${details || JSON.stringify(json)}`);
   }
   return json;
 }

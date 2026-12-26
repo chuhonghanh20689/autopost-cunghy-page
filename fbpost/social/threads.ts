@@ -45,7 +45,6 @@ export function fitThreadsCaption(caption: string, maxLength = 500): string {
 export async function publishThreadsCarousel(
   imageUrls: string[],
   caption: string,
-  topicTag?: string,
 ): Promise<string> {
   if (imageUrls.length < 2 || imageUrls.length > 20) {
     throw new Error(`Threads carousel cần 2–20 ảnh; batch hiện có ${imageUrls.length} ảnh.`);
@@ -67,7 +66,13 @@ export async function publishThreadsCarousel(
       access_token: token,
     });
     if (!child.id) throw new Error("Threads không trả về ID ảnh carousel.");
-    childIds.push(String(child.id));
+    const childId = String(child.id);
+
+    // Threads may return the child container ID before image processing ends.
+    // Wait for FINISHED before using it in the parent carousel, otherwise
+    // Meta can reject the children as invalid, missing, or expired.
+    await waitForContainer(id => `${base}/${id}`, childId, token, "Threads");
+    childIds.push(childId);
   }
 
   const fields: Record<string, string> = {
@@ -76,7 +81,7 @@ export async function publishThreadsCarousel(
     text: threadsCaption,
     access_token: token,
   };
-  if (topicTag?.trim()) fields.topic_tag = topicTag.trim();
+  // Do not force topic_tag through the API; publish the carousel normally.
 
   const container = await graphPost(`${base}/me/threads`, fields);
   if (!container.id) throw new Error("Threads không trả về ID carousel container.");

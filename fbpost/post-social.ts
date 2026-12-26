@@ -283,12 +283,11 @@ async function main(): Promise<void> {
       const id = await publishThreadsCarousel(
         urls,
         threadsSourceCaption,
-        config.threads?.topicTag,
       );
       // Save the successful publish response before attempting the optional GET lookup.
       state.threads = result("posted", undefined, id);
       save();
-      console.log(`✅ Threads API xác nhận đã đăng: ${id}${config.threads?.topicTag ? ` | topic: ${config.threads.topicTag}` : ""}`);
+      console.log(`✅ Threads API xác nhận đã đăng: ${id}`);
       try {
         const permalink = await getThreadsPostPermalink(id);
         if (permalink) {
