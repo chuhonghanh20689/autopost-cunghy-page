@@ -1,5 +1,7 @@
 import fs from "fs";
 import path from "path";
+import { createHash } from "crypto";
+import { SHARED_CURRENT_CAPTIONS_FILE } from "./shared-caption-paths";
 
 type Group = {
   name: string;
@@ -52,6 +54,9 @@ type BatchPost = {
 
 type DailyBatch = {
   createdAt: string;
+  captionsSource?: string;
+  captionsGeneratedAt?: string;
+  captionsFingerprint?: string;
   campaign: string;
   campaignName: string;
   imagesPerPost: number;
@@ -77,7 +82,7 @@ const BLOCKED_GROUPS_FILE = path.join(
   DATA_DIR,
   "blocked-groups.json"
 );
-const CAPTIONS_FILE = path.join(DATA_DIR, "captions.json");
+const CAPTIONS_FILE = SHARED_CURRENT_CAPTIONS_FILE;
 const STATE_FILE = path.join(DATA_DIR, "posting-state.json");
 const BATCH_FILE = path.join(DATA_DIR, "daily-batch.json");
 
@@ -361,10 +366,10 @@ async function main(): Promise<void> {
   /*
    * 4. CAPTIONS
    */
-  const savedCaptions =
-    readJson<SavedCaptions>(
-      CAPTIONS_FILE
-    );
+  console.log(`[CAPTIONS SOURCE] ${CAPTIONS_FILE}`);
+  const captionsRaw = fs.readFileSync(CAPTIONS_FILE, "utf8");
+  const captionsFingerprint = createHash("sha256").update(captionsRaw, "utf8").digest("hex");
+  const savedCaptions = JSON.parse(captionsRaw) as SavedCaptions;
 
   if (
     savedCaptions.campaign !==
@@ -650,6 +655,10 @@ async function main(): Promise<void> {
   const batch: DailyBatch = {
     createdAt:
       new Date().toISOString(),
+
+    captionsSource: CAPTIONS_FILE,
+    captionsGeneratedAt: savedCaptions.generatedAt,
+    captionsFingerprint,
 
     campaign:
       campaignName,

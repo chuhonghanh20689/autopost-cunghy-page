@@ -2,6 +2,7 @@ import { GoogleGenAI } from "@google/genai";
 import * as fs from "fs";
 import * as path from "path";
 import dotenv from "dotenv";
+import { SHARED_CURRENT_CAPTIONS_FILE } from "./shared-caption-paths";
 
 dotenv.config();
 
@@ -1091,15 +1092,14 @@ function saveCaptions(
     captions
   };
 
-  fs.writeFileSync(
-    OUTPUT_FILE,
-    JSON.stringify(
-      output,
-      null,
-      2
-    ),
-    "utf-8"
-  );
+  const serialized = JSON.stringify(output, null, 2);
+
+  // Keep Cung Hỷ's local generator/output, and publish the same result to the shared source.
+  fs.writeFileSync(OUTPUT_FILE, serialized, "utf-8");
+  fs.mkdirSync(path.dirname(SHARED_CURRENT_CAPTIONS_FILE), { recursive: true });
+  const sharedTemp = `${SHARED_CURRENT_CAPTIONS_FILE}.${process.pid}.${Date.now()}.tmp`;
+  fs.writeFileSync(sharedTemp, serialized, "utf-8");
+  fs.renameSync(sharedTemp, SHARED_CURRENT_CAPTIONS_FILE);
 
   console.log(
     `\n💾 Đã lưu captions cho campaign "${campaignId}":`
@@ -1108,6 +1108,7 @@ function saveCaptions(
   console.log(
     OUTPUT_FILE
   );
+  console.log(`🌐 Shared captions: ${SHARED_CURRENT_CAPTIONS_FILE}`);
 }
 
 /* =========================================================
