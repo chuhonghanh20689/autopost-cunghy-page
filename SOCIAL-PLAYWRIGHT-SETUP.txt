@@ -1,0 +1,20 @@
+CUNG HY - SOCIAL PUBLISHER CHUYEN SANG PLAYWRIGHT
+
+Instagram va Threads khong con dung Meta Graph API trong post-social.ts.
+Hai nen tang duoc thao tac tren giao dien web bang Playwright, dung chung profile:
+  fbpost/.browser-profile
+
+LAN DAU CHAY:
+1. Dong cac tien trinh publisher/Chrome dang dung cung profile.
+2. Chay fbpost/login.ts nhu quy trinh dang nhap Facebook hien tai (neu can).
+3. Mo Chrome persistent profile fbpost/.browser-profile va dang nhap thu cong Instagram + Threads.
+   Neu Instagram/Threads yeu cau checkpoint, tu xu ly tren trinh duyet truoc.
+4. Dong browser, sau do chay fbpost/run-social-post.bat.
+
+LUU Y QUAN TRONG:
+- Khong can META_GRAPH_VERSION, INSTAGRAM_ACCESS_TOKEN, THREADS_ACCESS_TOKEN hay Cloudinary de dang social nua.
+- Facebook flow, campaign, caption, image selection va social-posting-state.json duoc giu nguyen.
+- Playwright thao tac UI nen selector co the can cap nhat neu Meta doi giao dien.
+- Lan dau nen test voi mot batch/anh it, theo doi man hinh den khi xac nhan dang thanh cong.
+- Neu log bao loi sau khi da bam Share/Post, hay kiem tra tai khoan truoc khi retry de tranh dang trung.
+- Chua co tai khoan Cung Hy de test dang bai that trong moi truong nay; code can duoc chay thu tren may cua ban.

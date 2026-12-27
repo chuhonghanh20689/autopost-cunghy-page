@@ -53,3 +53,18 @@ Lệnh này chỉ gọi API đọc thông tin tài khoản:
 - Threads: `GET https://graph.threads.net/v1.0/me?fields=id,username` với Threads access token.
 
 Lệnh kiểm tra KHÔNG tạo media container, KHÔNG đăng bài và KHÔNG chạy Facebook Playwright. Chỉ khi cả hai tài khoản trả về đúng ID/username mới chạy `fbpost\run-social-post.bat` để đăng nội dung trong `daily-batch.json`.
+
+## Đăng nhập Instagram và Threads riêng trước khi đăng bài (Playwright)
+
+Hai nền tảng dùng hai persistent browser profile tách biệt, không dùng chung với Facebook:
+
+- Instagram: `fbpost/.browser-profile-instagram/`
+- Threads: `fbpost/.browser-profile-threads/`
+
+Chạy đăng nhập một lần riêng cho từng nền tảng:
+
+1. Chạy `fbpost/login-instagram.bat`, đăng nhập/xác minh trong cửa sổ browser, quay lại terminal nhấn ENTER. Chỉ khi kiểm tra được phiên đăng nhập, chương trình mới tạo `profile-status.json` và `storage-state.json`.
+2. Chạy `fbpost/login-threads.bat`, làm tương tự cho Threads.
+3. Sau khi cả hai profile được lưu, chạy `fbpost/run-social-post.bat` để đăng bài. Publisher chỉ mở profile đã lưu; không tự khởi chạy quy trình đăng nhập.
+
+Nếu Meta/Google yêu cầu xác minh lại, chạy lại file login tương ứng. Không xóa các thư mục profile hoặc file state.

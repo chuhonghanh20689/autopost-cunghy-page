@@ -2,9 +2,7 @@ import "dotenv/config";
 import fs from "node:fs";
 import path from "node:path";
 import { loadSocialConfig, rootPath } from "./social/config";
-import { uploadImageToCloudinary } from "./social/cloudinary";
-import { getInstagramPostPermalink, publishInstagramCarousel } from "./social/instagram";
-import { getThreadsPostPermalink, publishThreadsCarousel } from "./social/threads";
+import { publishWithPlaywright } from "./social/playwright-publisher";
 import { PlatformResult, SocialBatch, SocialRunState } from "./social/types";
 
 // Prefer the handoff created by post-personal-profile.ts after its Facebook
@@ -125,7 +123,15 @@ function result(status: PlatformResult["status"], error?: unknown, postId?: stri
   };
 }
 
+type TargetPlatform = "instagram" | "threads";
+
 async function main(): Promise<void> {
+  const requestedPlatform = (process.argv[2] || "both").toLowerCase();
+  if (!["both", "instagram", "threads"].includes(requestedPlatform)) {
+    throw new Error(`Tham số nền tảng không hợp lệ: ${requestedPlatform}. Dùng instagram, threads hoặc both.`);
+  }
+  const runInstagram = requestedPlatform === "both" || requestedPlatform === "instagram";
+  const runThreads = requestedPlatform === "both" || requestedPlatform === "threads";
   const batchFile = fs.existsSync(SOCIAL_HANDOFF_FILE)
     ? SOCIAL_HANDOFF_FILE
     : LEGACY_BATCH_FILE;
@@ -145,50 +151,46 @@ async function main(): Promise<void> {
   if (!caption.trim() || !socialCaption.trim()) throw new Error("Bài đầu tiên trong daily-batch không có caption tiếng Việt.");
   if (!source.images?.length) throw new Error("Bài đầu tiên trong daily-batch không có ảnh.");
 
-  // Preflight every image before uploading anything. This prevents partial
-  // Cloudinary arrays from being passed to either carousel publisher.
-  const resolvedImages = source.images.map(image => ({ original: image, resolved: resolveBatchImage(image, batch.campaign) }));
-  const missingImages = resolvedImages.filter(item => !item.resolved);
-
-  // Keep every still-valid batch image, then replace missing entries from the
-  // campaign's current image folder. Never duplicate an image in the carousel.
-  const imageFiles = resolvedImages
-    .filter((item): item is { original: string; resolved: string } => Boolean(item.resolved))
-    .map(item => item.resolved);
-
-  if (missingImages.length) {
-    const used = new Set(imageFiles.map(file => path.resolve(file).toLocaleLowerCase()));
-    const alternatives = getCampaignImageFiles(batch.campaign)
-      .filter(file => !used.has(path.resolve(file).toLocaleLowerCase()));
-
-    // Shuffle candidates so replacements retain the campaign's randomized-image behavior.
-    for (let i = alternatives.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [alternatives[i], alternatives[j]] = [alternatives[j], alternatives[i]];
-    }
-
-    const replacements = alternatives.slice(0, missingImages.length);
-    if (replacements.length < missingImages.length) {
-      throw new Error(
-        `Batch thiếu ${missingImages.length} ảnh và thư mục campaign '${batch.campaign}' chỉ còn ` +
-        `${replacements.length} ảnh thay thế hợp lệ.\n` +
-        missingImages.map(item => `- ${item.original}`).join("\n") +
-        `\n\nKiểm tra thư mục ảnh campaign đã mount và có đủ ảnh. Chưa upload/đăng ảnh nào.`
-      );
-    }
-
-    for (let i = 0; i < replacements.length; i++) {
-      const missing = missingImages[i];
-      const replacement = replacements[i];
-      const slot = resolvedImages.findIndex(item => item.original === missing.original);
-      if (slot >= 0) imageFiles.splice(slot, 0, replacement);
-      console.warn(`⚠️ Ảnh batch không còn tồn tại, thay bằng ảnh cùng campaign: ${path.basename(missing.original)} → ${path.basename(replacement)}`);
-    }
+  // Social Playwright uses local campaign-folder images directly.
+  // Pick a fresh random set from the campaign imageFolder (same source folder
+  // configured for the Facebook workflow); no Cloudinary URL/cache is involved.
+  const campaignImages = getCampaignImageFiles(batch.campaign);
+  if (!campaignImages.length) {
+    throw new Error(
+      `Không tìm thấy ảnh local trong imageFolder của campaign '${batch.campaign}'. ` +
+      `Kiểm tra đường dẫn trong fbpost/campaigns/${batch.campaign}.json. Chưa mở composer và chưa đăng bài.`
+    );
   }
 
-  if (imageFiles.length !== source.images.length) {
-    throw new Error(`Không thể chuẩn bị đủ ảnh social: ${imageFiles.length}/${source.images.length}. Chưa upload/đăng ảnh nào.`);
+  const campaignConfigPath = rootPath("campaigns", `${batch.campaign}.json`);
+  let configuredImageCount = 0;
+  if (fs.existsSync(campaignConfigPath)) {
+    try {
+      const campaignSettings = readJson<{ imageCount?: number }>(campaignConfigPath);
+      configuredImageCount = Number(campaignSettings.imageCount) || 0;
+    } catch { /* fall back to the batch image count */ }
   }
+  const desiredCount = Math.max(
+    1,
+    Math.min(
+      configuredImageCount ||
+        Number((batch as SocialBatch & { imagesPerPost?: number }).imagesPerPost) ||
+        source.images.length ||
+        1,
+      campaignImages.length
+    )
+  );
+
+  // Fisher-Yates shuffle, then choose distinct local image files.
+  const shuffledImages = [...campaignImages];
+  for (let i = shuffledImages.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffledImages[i], shuffledImages[j]] = [shuffledImages[j], shuffledImages[i]];
+  }
+  const imageFiles = shuffledImages.slice(0, desiredCount);
+
+  console.log(`📁 Social chọn ngẫu nhiên ${imageFiles.length}/${campaignImages.length} ảnh từ imageFolder local của campaign '${batch.campaign}'.`);
+  console.log("☁️ Không sử dụng Cloudinary cho Instagram/Threads; Playwright upload trực tiếp file local.");
 
   const config = loadSocialConfig(batch.campaign);
   if (config.enabled === false) {
@@ -213,6 +215,30 @@ async function main(): Promise<void> {
     };
     states.push(state);
   }
+
+  // Standalone platform launchers are manual retry/test tools: always open the
+  // selected platform and ignore previous state. Only the combined `both`
+  // launcher uses the shared state to prevent duplicate cross-platform posts.
+  const useStateGuard = requestedPlatform === "both";
+
+  // In combined mode, a Playwright timestamp alone is not proof of publishing.
+  // Require a real content permalink; profile/home URLs must be retried.
+  if (useStateGuard) {
+    for (const platform of ["instagram", "threads"] as const) {
+      const saved = state[platform];
+      const permalink = saved?.permalink || "";
+      const hasContentPermalink = platform === "instagram"
+        ? /instagram\.com\/(p|reel)\//i.test(permalink)
+        : /threads\.com\/@[^/]+\/post\//i.test(permalink);
+      if (saved?.status === "posted" && !hasContentPermalink) {
+        console.warn(`⚠️ ${platform}: trạng thái posted không có permalink bài viết hợp lệ (ID=${saved.postId || "không có"}, URL=${permalink || "không có"}); chuyển về chờ đăng lại.`);
+        state[platform] = result("skipped");
+      }
+    }
+  } else {
+    console.log("🧪 Chạy riêng một nền tảng: bỏ qua kiểm tra trạng thái cũ, thực hiện đăng mới.");
+  }
+
   const save = () => writeJson(STATE_FILE, states.slice(-300));
 
   const instagramEnabled = config.instagram?.enabled !== false;
@@ -224,88 +250,36 @@ async function main(): Promise<void> {
 
   console.log(`\nSOCIAL PUBLISHER | ${batch.campaignName} | ${key}`);
   console.log(`Nguồn: bài ${source.index}; ${imageFiles.length} ảnh; social dùng caption tiếng Việt, Facebook giữ caption gốc.`);
-  const remapped = resolvedImages.filter(item => item.original !== item.resolved);
-  if (remapped.length) {
-    console.log(`Đã tìm lại ${remapped.length} ảnh theo tên trong imageFolder của campaign.`);
-  }
-
-  // Upload once and reuse the same public URLs on both Meta platforms.
-  // Assign the shared array only after every upload succeeds (never expose a partial carousel).
-  let imageUrls: string[] | null = null;
-  const getImageUrls = async (): Promise<string[]> => {
-    if (imageUrls) return imageUrls;
-    const completeUrls: string[] = [];
-    for (let i = 0; i < imageFiles.length; i++) {
-      console.log(`Cloudinary: xử lý ảnh ${i + 1}/${imageFiles.length} (${path.basename(imageFiles[i])})...`);
-      completeUrls.push(await uploadImageToCloudinary(imageFiles[i]));
-    }
-    if (completeUrls.length !== imageFiles.length) {
-      throw new Error(`Cloudinary chỉ trả về ${completeUrls.length}/${imageFiles.length} URL ảnh; dừng đăng carousel.`);
-    }
-    imageUrls = completeUrls;
-    return completeUrls;
-  };
-
-  if (instagramEnabled && state.instagram.status !== "posted") {
+  console.log("Publisher: Playwright web UI; không dùng Meta API/Cloudinary cho Instagram và Threads.");
+  if (runInstagram && instagramEnabled && (!useStateGuard || state.instagram.status !== "posted")) {
     try {
-      const urls = await getImageUrls();
-      const id = await publishInstagramCarousel(urls, socialCaption + (config.instagram?.captionSuffix || ""));
-      // Persist the confirmed publish response immediately. Metadata/permalink lookup
-      // is best-effort and must never change this post back to failed (which could duplicate it).
-      state.instagram = result("posted", undefined, id);
+      console.log("Instagram: mở giao diện web bằng Playwright...");
+      const permalink = await publishWithPlaywright("instagram", imageFiles, socialCaption + (config.instagram?.captionSuffix || ""));
+      state.instagram = result("posted", undefined, `playwright-${Date.now()}`, permalink);
       save();
-      console.log(`✅ Instagram API xác nhận đã đăng: ${id}`);
-      try {
-        const permalink = await getInstagramPostPermalink(id);
-        if (permalink) {
-          state.instagram = result("posted", undefined, id, permalink);
-          save();
-          console.log(`🔗 Instagram permalink: ${permalink}`);
-        } else {
-          console.warn("⚠️ Instagram đã đăng nhưng API không trả permalink; vẫn giữ trạng thái posted.");
-        }
-      } catch (lookupError) {
-        console.warn(`⚠️ Instagram đã đăng; không lấy được permalink (không retry bài này): ${lookupError instanceof Error ? lookupError.message : String(lookupError)}`);
-      }
+      console.log("✅ Instagram: thao tác Share hoàn tất trên giao diện web.");
     } catch (error) {
       state.instagram = result("failed", error);
       console.error(`❌ Instagram: ${state.instagram.error}`);
     }
     save();
-  } else if (instagramEnabled) {
+  } else if (runInstagram && instagramEnabled && useStateGuard) {
     console.log(`⏭️ Instagram đã đăng trong batch này; bỏ qua để tránh trùng. ID=${state.instagram.postId || "không có"}${state.instagram.permalink ? ` | ${state.instagram.permalink}` : ""}`);
   }
 
-  if (threadsEnabled && state.threads.status !== "posted") {
+  if (runThreads && threadsEnabled && (!useStateGuard || state.threads.status !== "posted")) {
     try {
-      const urls = await getImageUrls();
-      const threadsSourceCaption = socialCaption + (config.threads?.captionSuffix || "");
-      const id = await publishThreadsCarousel(
-        urls,
-        threadsSourceCaption,
-      );
-      // Save the successful publish response before attempting the optional GET lookup.
-      state.threads = result("posted", undefined, id);
+      console.log("Threads: mở giao diện web bằng Playwright...");
+      const permalink = await publishWithPlaywright("threads", imageFiles, socialCaption + (config.threads?.captionSuffix || ""));
+      state.threads = result("posted", undefined, `playwright-${Date.now()}`, permalink);
       save();
-      console.log(`✅ Threads API xác nhận đã đăng: ${id}`);
-      try {
-        const permalink = await getThreadsPostPermalink(id);
-        if (permalink) {
-          state.threads = result("posted", undefined, id, permalink);
-          save();
-          console.log(`🔗 Threads permalink: ${permalink}`);
-        } else {
-          console.warn("⚠️ Threads đã đăng nhưng API không trả permalink; vẫn giữ trạng thái posted.");
-        }
-      } catch (lookupError) {
-        console.warn(`⚠️ Threads đã đăng; không lấy được permalink (không retry bài này): ${lookupError instanceof Error ? lookupError.message : String(lookupError)}`);
-      }
+      console.log("✅ Threads: thao tác Post hoàn tất trên giao diện web.");
     } catch (error) {
       state.threads = result("failed", error);
       console.error(`❌ Threads: ${state.threads.error}`);
     }
     save();
-  } else if (threadsEnabled) {
+  } else if (runThreads && threadsEnabled && useStateGuard) {
     console.log(`⏭️ Threads đã đăng trong batch này; bỏ qua để tránh trùng. ID=${state.threads.postId || "không có"}${state.threads.permalink ? ` | ${state.threads.permalink}` : ""}`);
   }
 
@@ -314,10 +288,11 @@ async function main(): Promise<void> {
     `${new Date().toISOString()} ${key} Instagram=${state.instagram.status} Threads=${state.threads.status}\n`, "utf8");
 
   console.log("\nKẾT QUẢ SOCIAL:");
-  console.log(`Instagram: ${state.instagram.status}${state.instagram.error ? ` — ${state.instagram.error}` : ""}`);
-  console.log(`Threads: ${state.threads.status}${state.threads.error ? ` — ${state.threads.error}` : ""}`);
-  if (state.instagram.status === "failed" || state.threads.status === "failed") {
-    console.log("Có nền tảng lỗi. Chạy lại post-social.ts sẽ chỉ retry nền tảng chưa thành công.");
+  if (runInstagram) console.log(`Instagram: ${state.instagram.status}${state.instagram.error ? ` — ${state.instagram.error}` : ""}`);
+  if (runThreads) console.log(`Threads: ${state.threads.status}${state.threads.error ? ` — ${state.threads.error}` : ""}`);
+  const selectedFailed = (runInstagram && state.instagram.status === "failed") || (runThreads && state.threads.status === "failed");
+  if (selectedFailed) {
+    console.log(`Nền tảng đang chạy bị lỗi. Có thể chạy riêng ${runInstagram && !runThreads ? "Instagram" : runThreads && !runInstagram ? "Threads" : "nền tảng lỗi"} để retry.`);
   }
 }
 

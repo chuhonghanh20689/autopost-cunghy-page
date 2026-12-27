@@ -5,7 +5,11 @@
   "main": "index.js",
   "scripts": {
     "test:social-auth": "tsx fbpost/test-social-credentials.ts",
-    "post:social": "tsx fbpost/post-social.ts"
+    "post:social": "tsx fbpost/post-social.ts",
+    "login:instagram": "tsx fbpost/login-social.ts instagram",
+    "login:threads": "tsx fbpost/login-social.ts threads",
+    "post:instagram": "tsx fbpost/post-social.ts instagram",
+    "post:threads": "tsx fbpost/post-social.ts threads"
   },
   "keywords": [],
   "author": "",
