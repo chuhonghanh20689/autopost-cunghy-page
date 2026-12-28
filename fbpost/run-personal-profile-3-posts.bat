@@ -1,35 +1,44 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+
+REM ============================================================
+REM CUNG HY - PERSONAL PROFILE + INSTAGRAM + THREADS
+REM Uses the same shared campaign calendar and shared 25-caption set
+REM as run-daily-page.bat. Never calls generate-captions.ts directly.
+REM ============================================================
+
+REM Move to project root so .env and shared path configuration are loaded.
+cd /d "%~dp0.."
 
 echo.
 echo ==========================================
-echo    FACEBOOK PERSONAL PROFILE - 1 POST
+echo CUNG HY - PERSONAL PROFILE + SOCIAL
 echo ==========================================
 echo.
 
-echo [1/2] Checking current campaign...
-
-for /f "delims=" %%A in ('node -e "const fs=require('fs'); const cfg=JSON.parse(fs.readFileSync('config/campaign-config.json','utf8')); const c=cfg.currentCampaign||cfg.campaign||cfg.current; let s='GENERATE'; try { const x=JSON.parse(fs.readFileSync('data/captions.json','utf8')); if(x.campaign===c && Array.isArray(x.captions) && x.captions.length>=25) s='SKIP'; } catch(e) {} console.log(s);"') do set CAPTION_STATUS=%%A
-
-if /i "%CAPTION_STATUS%"=="GENERATE" (
-    echo [CAMPAIGN CHANGED] Generating captions...
-    call npx.cmd tsx generate-captions.ts
-    if errorlevel 1 (
-        echo [ERROR] Caption generation failed.
-        exit /b 1
-    )
-    echo [OK] Captions generated.
-) else (
-    echo [OK] Captions already match current campaign.
+echo [0/3] Selecting campaign from shared monthly calendar...
+call npx.cmd tsx fbpost\select-campaign.ts
+if errorlevel 1 (
+    echo.
+    echo [ERROR] Could not select campaign from shared calendar.
+    echo Check campaign-calendar.json and campaign-cutoff.json.
+    exit /b 1
 )
 
 echo.
-echo [2/2] Posting ONE personal-profile post...
+echo [1/3] Checking shared captions...
+call npx.cmd tsx fbpost\ensure-shared-captions.ts
+if errorlevel 1 (
+    echo.
+    echo [ERROR] Shared caption set is not ready.
+    echo Check Cung Hy GEMINI_API_KEY and shared autopost\campaigns.
+    exit /b 1
+)
+echo [OK] Shared caption set is ready.
+
 echo.
-
-call npx.cmd tsx post-personal-profile.ts
-
+echo [2/3] Posting ONE personal-profile post...
+call npx.cmd tsx fbpost\post-personal-profile.ts
 if errorlevel 1 (
     echo.
     echo [ERROR] post-personal-profile.ts failed.
@@ -38,15 +47,13 @@ if errorlevel 1 (
 
 echo.
 echo [3/3] Posting the same campaign to Instagram + Threads...
-echo.
-
-call "%~dp0run-social-post.bat"
+call fbpost\run-social-post.bat
 set SOCIAL_EXIT=%ERRORLEVEL%
 
 if not "%SOCIAL_EXIT%"=="0" (
     echo.
     echo [WARNING] Instagram/Threads had an error. Facebook personal-profile post was already completed.
-    echo           Check the social publisher log and retry with run-social-post.bat if needed.
+    echo Check the social publisher log and retry with fbpost\run-social-post.bat.
 ) else (
     echo.
     echo [OK] Instagram + Threads publisher finished.
@@ -54,11 +61,10 @@ if not "%SOCIAL_EXIT%"=="0" (
 
 echo.
 echo ==========================================
-echo   PERSONAL PROFILE + SOCIAL - FINISHED
+echo PERSONAL PROFILE + SOCIAL - FINISHED
 echo ==========================================
-echo   Facebook personal profile: completed
-echo   Instagram + Threads: exit code %SOCIAL_EXIT%
+echo Facebook personal profile: completed
+echo Instagram + Threads: exit code %SOCIAL_EXIT%
 echo ==========================================
-echo.
 
 endlocal & exit /b 0

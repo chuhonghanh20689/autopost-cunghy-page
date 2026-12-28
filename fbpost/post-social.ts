@@ -4,6 +4,8 @@ import path from "node:path";
 import { loadSocialConfig, rootPath } from "./social/config";
 import { publishWithPlaywright } from "./social/playwright-publisher";
 import { PlatformResult, SocialBatch, SocialRunState } from "./social/types";
+import { IMAGE_FOLDER } from "./config";
+import { resolveCampaignImageFolder } from "./campaign-image-paths";
 
 // Prefer the handoff created by post-personal-profile.ts after its Facebook
 // post succeeds. Keep daily-batch as a compatibility fallback for standalone
@@ -65,52 +67,43 @@ export function buildVietnameseSocialCaption(fullCaption: string, content?: stri
 function resolveBatchImage(filePath: string, campaign: string): string | null {
   if (fs.existsSync(filePath)) return path.resolve(filePath);
 
-  const campaignFile = rootPath("campaigns", `${campaign}.json`);
-  if (!fs.existsSync(campaignFile)) return null;
-
+  let imageFolder: string;
   try {
-    const campaignConfig = JSON.parse(fs.readFileSync(campaignFile, "utf8")) as { imageFolder?: string };
-    const imageFolder = campaignConfig.imageFolder?.trim();
-    if (!imageFolder || !fs.existsSync(imageFolder)) return null;
-
-    const basename = path.basename(filePath) || path.win32.basename(filePath);
-    const candidate = path.join(imageFolder, basename);
-    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return path.resolve(candidate);
-
-    // Filename matching is case-insensitive for Windows/Drive folder changes.
-    const match = fs.readdirSync(imageFolder, { withFileTypes: true })
-      .find(entry => entry.isFile() && entry.name.toLocaleLowerCase() === basename.toLocaleLowerCase());
-    if (match) {
-      const matchedPath = path.join(imageFolder, match.name);
-      if (fs.existsSync(matchedPath)) return path.resolve(matchedPath);
-    }
+    imageFolder = resolveCampaignImageFolder(IMAGE_FOLDER, campaign);
   } catch {
-    // The caller reports the original path in the preflight error.
+    return null;
+  }
+
+  const basename = path.basename(filePath) || path.win32.basename(filePath);
+  const candidate = path.join(imageFolder, basename);
+  if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return path.resolve(candidate);
+
+  const match = fs.readdirSync(imageFolder, { withFileTypes: true })
+    .find(entry => entry.isFile() && entry.name.toLocaleLowerCase() === basename.toLocaleLowerCase());
+  if (match) {
+    const matchedPath = path.join(imageFolder, match.name);
+    if (fs.existsSync(matchedPath)) return path.resolve(matchedPath);
   }
   return null;
 }
+
 /**
- * Social publishing is independent from the Facebook batch file. If an image
- * selected for the batch has since been moved/deleted, fill that slot with a
- * different valid image from the same campaign folder. This keeps the social
- * carousel complete without modifying daily-batch.json or Facebook behavior.
+ * Social publishing uses the same project-wide product-image pool as Facebook.
+ * Campaign selects caption content; it does not require a separate image folder.
  */
 function getCampaignImageFiles(campaign: string): string[] {
-  const campaignFile = rootPath("campaigns", `${campaign}.json`);
-  if (!fs.existsSync(campaignFile)) return [];
-
+  let imageFolder: string;
   try {
-    const campaignConfig = JSON.parse(fs.readFileSync(campaignFile, "utf8")) as { imageFolder?: string };
-    const imageFolder = campaignConfig.imageFolder?.trim();
-    if (!imageFolder || !fs.existsSync(imageFolder)) return [];
-
-    const allowedExtensions = new Set([".jpg", ".jpeg", ".png", ".webp", ".bmp"]);
-    return fs.readdirSync(imageFolder, { withFileTypes: true })
-      .filter(entry => entry.isFile() && allowedExtensions.has(path.extname(entry.name).toLowerCase()))
-      .map(entry => path.resolve(imageFolder, entry.name));
+    imageFolder = resolveCampaignImageFolder(IMAGE_FOLDER, campaign);
   } catch {
     return [];
   }
+  if (!fs.existsSync(imageFolder)) return [];
+
+  const allowedExtensions = new Set([".jpg", ".jpeg", ".png", ".webp", ".bmp"]);
+  return fs.readdirSync(imageFolder, { withFileTypes: true })
+    .filter(entry => entry.isFile() && allowedExtensions.has(path.extname(entry.name).toLowerCase()))
+    .map(entry => path.resolve(imageFolder, entry.name));
 }
 
 function result(status: PlatformResult["status"], error?: unknown, postId?: string, permalink?: string): PlatformResult {
@@ -151,30 +144,20 @@ async function main(): Promise<void> {
   if (!caption.trim() || !socialCaption.trim()) throw new Error("Bài đầu tiên trong daily-batch không có caption tiếng Việt.");
   if (!source.images?.length) throw new Error("Bài đầu tiên trong daily-batch không có ảnh.");
 
-  // Social Playwright uses local campaign-folder images directly.
-  // Pick a fresh random set from the campaign imageFolder (same source folder
-  // configured for the Facebook workflow); no Cloudinary URL/cache is involved.
+  // Social Playwright uses the same project-wide product-image pool as Facebook.
+  // Campaign determines caption content only; it does not require a separate image folder.
   const campaignImages = getCampaignImageFiles(batch.campaign);
   if (!campaignImages.length) {
     throw new Error(
-      `Không tìm thấy ảnh local trong imageFolder của campaign '${batch.campaign}'. ` +
-      `Kiểm tra đường dẫn trong fbpost/campaigns/${batch.campaign}.json. Chưa mở composer và chưa đăng bài.`
+      `Không tìm thấy ảnh trong thư mục campaign bên dưới IMAGE_FOLDER. ` +
+      `Kiểm tra thư mục con "${batch.campaign}" bên trong IMAGE_FOLDER trong fbpost/config.ts. Chưa mở composer và chưa đăng bài.`
     );
   }
 
-  const campaignConfigPath = rootPath("campaigns", `${batch.campaign}.json`);
-  let configuredImageCount = 0;
-  if (fs.existsSync(campaignConfigPath)) {
-    try {
-      const campaignSettings = readJson<{ imageCount?: number }>(campaignConfigPath);
-      configuredImageCount = Number(campaignSettings.imageCount) || 0;
-    } catch { /* fall back to the batch image count */ }
-  }
   const desiredCount = Math.max(
     1,
     Math.min(
-      configuredImageCount ||
-        Number((batch as SocialBatch & { imagesPerPost?: number }).imagesPerPost) ||
+      Number((batch as SocialBatch & { imagesPerPost?: number }).imagesPerPost) ||
         source.images.length ||
         1,
       campaignImages.length
@@ -189,7 +172,7 @@ async function main(): Promise<void> {
   }
   const imageFiles = shuffledImages.slice(0, desiredCount);
 
-  console.log(`📁 Social chọn ngẫu nhiên ${imageFiles.length}/${campaignImages.length} ảnh từ imageFolder local của campaign '${batch.campaign}'.`);
+  console.log(`📁 Social chọn ngẫu nhiên ${imageFiles.length}/${campaignImages.length} ảnh từ thư mục ảnh campaign.`);
   console.log("☁️ Không sử dụng Cloudinary cho Instagram/Threads; Playwright upload trực tiếp file local.");
 
   const config = loadSocialConfig(batch.campaign);
@@ -270,7 +253,7 @@ async function main(): Promise<void> {
   if (runThreads && threadsEnabled && (!useStateGuard || state.threads.status !== "posted")) {
     try {
       console.log("Threads: mở giao diện web bằng Playwright...");
-      const permalink = await publishWithPlaywright("threads", imageFiles, socialCaption + (config.threads?.captionSuffix || ""));
+      const permalink = await publishWithPlaywright("threads", imageFiles, socialCaption + (config.threads?.captionSuffix || ""), batch.campaign);
       state.threads = result("posted", undefined, `playwright-${Date.now()}`, permalink);
       save();
       console.log("✅ Threads: thao tác Post hoàn tất trên giao diện web.");

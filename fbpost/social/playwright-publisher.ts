@@ -1,6 +1,7 @@
 import { chromium, BrowserContext, Page } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
+import { loadSharedCampaign } from "../shared-month-schedule";
 
 const ROOT = path.resolve(__dirname, "..");
 const PROFILE_ROOT = ROOT;
@@ -283,46 +284,107 @@ async function postInstagram(page: Page, context: BrowserContext, images: string
 }
 
 
-function threadsCommunityKeywords(caption: string): string[] {
-  const source = caption.toLocaleLowerCase("vi");
-  const keywords: string[] = [];
-  const add = (value: string) => {
-    const normalized = value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("vi").trim();
-    if (normalized && !keywords.includes(normalized)) keywords.push(normalized);
-  };
+type SharedCampaignCommunityConfig = {
+  name?: string;
+  mainKeyword?: string;
+  communityKeywords?: string[];
+  occasionKeywords?: string[];
+  productKeywords?: string[];
+  primaryKeywords?: string[];
+  themeKeywords?: string[];
+};
 
-  if (/quà\s*tết|tết|lunar new year|fortune cookie|bánh quy may mắn/.test(source))
-    ["qua tet", "tet", "banh quy", "cookie", "am thuc", "food", "handmade"].forEach(add);
-  if (/bánh quy|cookie|bánh handmade|bánh ngọt|fortune/.test(source))
-    ["banh quy", "cookie", "banh ngot", "am thuc", "food", "handmade", "do an"].forEach(add);
-  if (/ẩm thực|món ăn|đồ ăn|food|nấu ăn/.test(source))
-    ["am thuc", "mon an", "do an", "food", "nau an", "banh quy"].forEach(add);
-  if (/handmade|thủ công/.test(source)) ["handmade", "do thu cong", "sang tao", "banh quy"].forEach(add);
-  if (/làm đẹp|skincare|makeup|nail|móng/.test(source)) ["lam dep", "beauty", "nail", "skincare", "makeup"].forEach(add);
-  if (/thời trang|fashion|outfit/.test(source)) ["thoi trang", "fashion", "outfit", "style"].forEach(add);
-  if (/du lịch|travel/.test(source)) ["du lich", "travel", "diem den"].forEach(add);
-  if (/kinh doanh|bán hàng|shop online/.test(source)) ["kinh doanh", "ban hang", "business", "shop online"].forEach(add);
+type ThreadsCommunitySearch = {
+  tier: "occasion" | "product" | "theme";
+  keyword: string;
+  matchTerms: string[];
+};
 
-  const firstHashtag = caption.match(/#([\p{L}\p{N}_]+)/u)?.[1];
-  if (firstHashtag) add(firstHashtag.replace(/_/g, " "));
-  ["cong dong", "community", "banh", "tet", "food", "life"].forEach(add);
-  return keywords;
+function normalizeCommunityText(value: string): string {
+  return value.normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("vi")
+    .replace(/đ/g, "d")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
-async function chooseThreadsCommunity(page: Page, caption: string): Promise<void> {
+const GENERIC_COMMUNITY_WORDS = new Set([
+  "qua", "cho", "ngay", "le", "va", "the", "and", "gift", "gifts",
+  "handmade", "product", "products", "ideas", "day", "occasion", "special", "tinh", "nhan"
+]);
+
+function meaningfulCommunityTerms(value: string): string[] {
+  return normalizeCommunityText(value)
+    .split(" ")
+    .filter(word => word.length >= 4 && !GENERIC_COMMUNITY_WORDS.has(word));
+}
+
+/**
+ * Build a prioritized search plan from the shared campaign JSON.
+ * Occasion/campaign terms always come before product terms; visual themes
+ * are only a final fallback. Nothing is hardcoded for individual campaigns.
+ */
+function getThreadsCommunitySearchPlan(campaignId: string): ThreadsCommunitySearch[] {
+  let campaign: SharedCampaignCommunityConfig;
+  try {
+    campaign = loadSharedCampaign<SharedCampaignCommunityConfig>(campaignId);
+  } catch (error) {
+    console.warn(`⚠️ Threads: không đọc được campaign chung "${campaignId}" để chọn Community: ${error instanceof Error ? error.message : String(error)}`);
+    return [];
+  }
+
+  const plan: ThreadsCommunitySearch[] = [];
+  const seen = new Set<string>();
+
+  const add = (tier: ThreadsCommunitySearch["tier"], value: unknown) => {
+    if (typeof value !== "string" || !value.trim()) return;
+    const keyword = value.trim();
+    const normalized = normalizeCommunityText(keyword);
+    if (!normalized || seen.has(normalized)) return;
+    const matchTerms = meaningfulCommunityTerms(keyword);
+    if (!matchTerms.length) return;
+    seen.add(normalized);
+    plan.push({ tier, keyword, matchTerms });
+  };
+
+  // Tier 1: the active campaign / occasion.
+  add("occasion", campaignId.replace(/[-_]+/g, " "));
+  add("occasion", campaign.name);
+  for (const value of campaign.occasionKeywords || []) add("occasion", value);
+  for (const value of campaign.communityKeywords || []) add("occasion", value);
+
+  // Tier 2: actual products. Prefer productKeywords, then primary/main keyword.
+  for (const value of campaign.productKeywords || []) add("product", value);
+  for (const value of campaign.primaryKeywords || []) add("product", value);
+  add("product", campaign.mainKeyword || "");
+
+  // Tier 3: visual/theme concepts, only if no occasion or product community exists.
+  for (const value of campaign.themeKeywords || []) add("theme", value);
+
+  return plan.slice(0, 18);
+}
+
+async function chooseThreadsCommunity(page: Page, campaignId: string): Promise<void> {
+  const searchPlan = getThreadsCommunitySearchPlan(campaignId);
+  if (!searchPlan.length) {
+    console.log("ℹ️ Threads: không có từ khóa campaign dùng chung hợp lệ; đăng không gắn Community.");
+    return;
+  }
+
   const search = page.locator('input[placeholder="Community or topic"], input[placeholder="Cộng đồng hoặc chủ đề"]').last();
   await search.waitFor({ state: "visible", timeout: TIMEOUT });
 
-  const keywords = threadsCommunityKeywords(caption).slice(0, 5);
-  for (const [keywordIndex, keyword] of keywords.entries()) {
+  for (const [keywordIndex, item] of searchPlan.entries()) {
     await search.fill("");
-    await search.fill(keyword);
+    await search.fill(item.keyword);
     await page.waitForTimeout(900);
 
-    // Flexible whitespace lets "banh quy" match "Banh Quy Gung".
-    const words = keyword.split(/\s+/).filter(Boolean)
-      .map(word => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-    const matches = page.getByText(new RegExp(words.join("\\s+"), "i"));
+    const searchTermsPattern = item.matchTerms
+      .map(term => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+      .join("|");
+    const matches = page.getByText(new RegExp(searchTermsPattern, "i"));
     const count = await matches.count().catch(() => 0);
     const candidates: Array<{ locator: import("@playwright/test").Locator; label: string }> = [];
     const seen = new Set<string>();
@@ -331,35 +393,60 @@ async function chooseThreadsCommunity(page: Page, caption: string): Promise<void
       const node = matches.nth(i);
       if (!(await node.isVisible().catch(() => false))) continue;
       const label = (await node.innerText().catch(() => "")).replace(/\s+/g, " ").trim();
-      if (!label || label.length > 55 || /tag new topic|tạo chủ đề mới|what's new|new thread|cancel|post options|threads friends/i.test(label)) continue;
-      const key = label.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("vi");
+      if (!label || label.length > 80 || /tag new topic|tạo chủ đề mới|what's new|new thread|cancel|post options|threads friends/i.test(label)) continue;
+
+      const normalizedLabel = normalizeCommunityText(label);
+
+      // Avoid year-specific / expired event communities (e.g. "Valentine Day 2024").
+      // Recurring occasions should use evergreen communities instead.
+      if (/\\b(?:19|20)\\d{2}\\b/.test(normalizedLabel)) {
+        console.log(`⏭️ Threads: bỏ Community theo năm đã gắn mốc thời gian: "${label}"`);
+        continue;
+      }
+
+      // Only accept results that explicitly match a meaningful term from the
+      // active campaign/product keyword. This blocks unrelated communities.
+      if (!item.matchTerms.some(term => normalizedLabel.includes(term))) continue;
+
+      const key = normalizedLabel;
       if (seen.has(key)) continue;
       seen.add(key);
       candidates.push({ locator: node, label });
     }
 
     if (candidates.length) {
-      const selectedIndex = Math.floor(Math.random() * candidates.length);
-      const selected = candidates[selectedIndex];
+      // Prefer evergreen, concise community names over dated or overly specific variants.
+      // Year-specific names have already been excluded above.
+      const shortestLength = Math.min(...candidates.map(candidate => normalizeCommunityText(candidate.label).length));
+      const evergreenCandidates = candidates.filter(
+        candidate => normalizeCommunityText(candidate.label).length <= shortestLength + 12
+      );
+      const selectedIndex = Math.floor(Math.random() * evergreenCandidates.length);
+      const selected = evergreenCandidates[selectedIndex];
       await selected.locator.click({ timeout: TIMEOUT });
       await page.waitForTimeout(500);
-      console.log(`🎲 Threads: từ khóa "${keyword}", chọn Community ngẫu nhiên ${selectedIndex + 1}/${candidates.length}: ${selected.label}`);
+      const tierLabel = item.tier === "occasion" ? "dịp lễ/campaign" : item.tier === "product" ? "sản phẩm" : "chủ đề phụ";
+      console.log(`🎯 Threads: ưu tiên ${tierLabel} "${item.keyword}", chọn Community evergreen ${selectedIndex + 1}/${evergreenCandidates.length}: ${selected.label}`);
       return;
     }
-    if (keywordIndex < keywords.length - 1) {
-      console.log(`🔎 Threads: chưa có Community với "${keyword}", thử từ khóa ${keywordIndex + 2}/${keywords.length}...`);
+
+    if (keywordIndex < searchPlan.length - 1) {
+      const next = searchPlan[keywordIndex + 1];
+      if (item.tier !== next.tier) {
+        console.log(`🔎 Threads: không có Community phù hợp với ${item.tier}; chuyển sang ${next.tier}...`);
+      } else {
+        console.log(`🔎 Threads: chưa có Community phù hợp với "${item.keyword}", thử "${next.keyword}"...`);
+      }
     }
   }
 
-  // Community is optional: after five unsuccessful searches, clear the query
-  // and continue with a normal Threads post rather than aborting publication.
   await search.fill("").catch(() => {});
   await search.press("Escape").catch(() => {});
   await page.waitForTimeout(300);
-  console.log("ℹ️ Threads: đã thử 5 từ khóa nhưng không có Community phù hợp; tiếp tục đăng bài không gắn Community.");
+  console.log(`ℹ️ Threads: không tìm thấy Community liên quan campaign "${campaignId}" hoặc sản phẩm; đăng không gắn Community.`);
 }
 
-async function postThreads(page: Page, context: BrowserContext, images: string[], caption: string): Promise<string | undefined> {
+async function postThreads(page: Page, context: BrowserContext, images: string[], caption: string, campaignId: string): Promise<string | undefined> {
   await gotoThreadsHome(page);
 
   await clickFirst(page, [
@@ -371,7 +458,7 @@ async function postThreads(page: Page, context: BrowserContext, images: string[]
   await page.waitForTimeout(900);
 
   // Community/topic is a visible step in the Threads composer, before caption/media.
-  await chooseThreadsCommunity(page, caption);
+  await chooseThreadsCommunity(page, campaignId);
 
   const editor = await visibleFirst(page, [
     'div[contenteditable="true"][data-lexical-editor="true"]',
@@ -451,7 +538,7 @@ async function postThreads(page: Page, context: BrowserContext, images: string[]
   throw new Error("Composer sập sau khi click Post nhưng chưa tìm được permalink /post/ xác nhận bài. Không đánh dấu posted; kiểm tra profile Threads trước khi chạy lại để tránh đăng trùng.");
 }
 
-export async function publishWithPlaywright(platform: Platform, imagePaths: string[], caption: string): Promise<string | undefined> {
+export async function publishWithPlaywright(platform: Platform, imagePaths: string[], caption: string, campaignId = ""): Promise<string | undefined> {
   if (!imagePaths.length) throw new Error(`${platform}: không có ảnh để đăng.`);
   for (const image of imagePaths) if (!fs.existsSync(image)) throw new Error(`Không tìm thấy ảnh: ${image}`);
 
@@ -471,7 +558,7 @@ export async function publishWithPlaywright(platform: Platform, imagePaths: stri
     try {
       const permalink = platform === "instagram"
         ? await postInstagram(page, context, imagePaths, caption)
-        : await postThreads(page, context, imagePaths, caption);
+        : await postThreads(page, context, imagePaths, caption, campaignId);
       return permalink;
     } catch (error) {
       keepBrowserOpen = true;

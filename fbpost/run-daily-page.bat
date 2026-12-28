@@ -36,7 +36,7 @@ call npx.cmd tsx fbpost\ensure-shared-captions.ts
 if errorlevel 1 (
     echo.
     echo [ERROR] Shared caption set is not ready.
-    echo Check Cung Hy GEMINI_API_KEY and fbpost\campaigns if generation failed.
+    echo Check Cung Hy GEMINI_API_KEY and shared autopost\campaigns if generation failed.
     exit /b 1
 )
 

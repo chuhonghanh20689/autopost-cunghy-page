@@ -3,6 +3,7 @@ import * as fs from "fs";
 import * as path from "path";
 import dotenv from "dotenv";
 import { SHARED_CURRENT_CAPTIONS_FILE } from "./shared-caption-paths";
+import { loadSharedCampaign } from "./shared-month-schedule";
 
 dotenv.config();
 
@@ -37,11 +38,6 @@ const CONFIG_DIR = path.join(
 const CAMPAIGN_CONFIG_FILE = path.join(
   CONFIG_DIR,
   "campaign-config.json"
-);
-
-const CAMPAIGNS_DIR = path.join(
-  __dirname,
-  "campaigns"
 );
 
 const OUTPUT_DIR = path.join(
@@ -168,133 +164,33 @@ ${CAMPAIGN_CONFIG_FILE}`
 function loadCampaignData(
   campaignId: string
 ): CampaignData {
-
-  const campaignFile =
-    path.join(
-      CAMPAIGNS_DIR,
-      `${campaignId}.json`
-    );
-
-  if (
-    !fs.existsSync(
-      campaignFile
-    )
-  ) {
-    throw new Error(
-      `❌ Không tìm thấy campaign:
-
-${campaignFile}
-
-Hãy kiểm tra currentCampaign trong:
-
-${CAMPAIGN_CONFIG_FILE}`
-    );
-  }
-
   try {
+    const campaign = loadSharedCampaign<CampaignData>(campaignId);
 
-    const raw =
-      fs.readFileSync(
-        campaignFile,
-        "utf-8"
-      );
-
-    const campaign =
-      JSON.parse(
-        raw
-      ) as CampaignData;
-
-    if (
-      !campaign.name
-    ) {
-      throw new Error(
-        "Campaign thiếu field: name"
-      );
+    if (!campaign.name) throw new Error("Campaign thiếu field: name");
+    if (!campaign.mainKeyword) throw new Error("Campaign thiếu field: mainKeyword");
+    if (!Array.isArray(campaign.primaryKeywords) || campaign.primaryKeywords.length === 0) {
+      throw new Error("Campaign thiếu primaryKeywords.");
     }
-
-    if (
-      !campaign.mainKeyword
-    ) {
-      throw new Error(
-        "Campaign thiếu field: mainKeyword"
-      );
+    if (!Array.isArray(campaign.productKeywords) || campaign.productKeywords.length === 0) {
+      throw new Error("Campaign thiếu productKeywords.");
     }
-
-    if (
-      !Array.isArray(
-        campaign.primaryKeywords
-      ) ||
-      campaign.primaryKeywords.length === 0
-    ) {
-      throw new Error(
-        "Campaign thiếu primaryKeywords."
-      );
+    if (!Array.isArray(campaign.audienceKeywords) || campaign.audienceKeywords.length === 0) {
+      throw new Error("Campaign thiếu audienceKeywords.");
     }
-
-    if (
-      !Array.isArray(
-        campaign.productKeywords
-      ) ||
-      campaign.productKeywords.length === 0
-    ) {
-      throw new Error(
-        "Campaign thiếu productKeywords."
-      );
+    if (!Array.isArray(campaign.angles) || campaign.angles.length === 0) {
+      throw new Error("Campaign thiếu angles.");
     }
-
-    if (
-      !Array.isArray(
-        campaign.audienceKeywords
-      ) ||
-      campaign.audienceKeywords.length === 0
-    ) {
-      throw new Error(
-        "Campaign thiếu audienceKeywords."
-      );
+    if (!Array.isArray(campaign.hashtags) || campaign.hashtags.length === 0) {
+      throw new Error("Campaign thiếu hashtags.");
     }
-
-    if (
-      !Array.isArray(
-        campaign.angles
-      ) ||
-      campaign.angles.length === 0
-    ) {
-      throw new Error(
-        "Campaign thiếu angles."
-      );
-    }
-
-    if (
-      !Array.isArray(
-        campaign.hashtags
-      ) ||
-      campaign.hashtags.length === 0
-    ) {
-      throw new Error(
-        "Campaign thiếu hashtags."
-      );
-    }
-
-    if (
-      !Array.isArray(
-        campaign.secondaryOccasions
-      )
-    ) {
-      campaign.secondaryOccasions = [];
-    }
-
-    if (
-      !campaign.instruction
-    ) {
-      campaign.instruction = "";
-    }
+    if (!Array.isArray(campaign.secondaryOccasions)) campaign.secondaryOccasions = [];
+    if (!campaign.instruction) campaign.instruction = "";
 
     return campaign;
-
   } catch (error) {
-
     throw new Error(
-      `❌ Không đọc được campaign ${campaignId}.json.\n${error}`
+      `Không đọc được cấu hình campaign dùng chung "${campaignId}" trong autopost/campaigns.\\n${error}`
     );
   }
 }

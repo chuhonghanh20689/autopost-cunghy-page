@@ -1,6 +1,10 @@
 import { chromium, BrowserContext, Locator, Page } from "@playwright/test";
 import fs from "fs";
 import path from "path";
+import { loadSharedCampaign } from "./shared-month-schedule";
+import { SHARED_CURRENT_CAPTIONS_FILE } from "./shared-caption-paths";
+import { IMAGE_FOLDER } from "./config";
+import { resolveCampaignImageFolder } from "./campaign-image-paths";
 
 const FILE_VERSION = "PAGE_POST_V13_COMPOSER_READINESS_GUARD_2026-12-25";
 
@@ -19,7 +23,6 @@ type SavedCaptions = {
 
 type Campaign = {
   name: string;
-  imageFolder: string;
   imageCount?: number;
   randomImages?: boolean;
   mainKeyword: string;
@@ -39,9 +42,7 @@ type PagePostingState = {
 
 const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, "data");
-const CAMPAIGNS_DIR = path.join(ROOT, "campaigns");
-
-const CAPTIONS_FILE = path.join(DATA_DIR, "captions.json");
+const CAPTIONS_FILE = SHARED_CURRENT_CAPTIONS_FILE;
 const STATE_FILE = path.join(
   DATA_DIR,
   "page-posting-state.json"
@@ -141,21 +142,8 @@ function getCurrentCampaignName(): string {
   );
 }
 
-function loadCampaign(
-  campaignName: string
-): Campaign {
-  const file = path.join(
-    CAMPAIGNS_DIR,
-    `${campaignName}.json`
-  );
-
-  if (!fs.existsSync(file)) {
-    throw new Error(
-      `Không tìm thấy campaign:\n${file}`
-    );
-  }
-
-  return readJson<Campaign>(file);
+function loadCampaign(campaignName: string): Campaign {
+  return loadSharedCampaign<Campaign>(campaignName);
 }
 
 function getImages(
@@ -1855,8 +1843,8 @@ async function main(): Promise<void> {
     campaignName
   ) {
     throw new Error(
-      `Campaign hiện tại là "${campaignName}" nhưng captions.json đang thuộc campaign "${savedCaptions.campaign}". ` +
-      "Hãy chạy BAT campaign-aware để generate caption mới trước."
+      `Campaign hiện tại là "${campaignName}" nhưng shared current.json đang thuộc campaign "${savedCaptions.campaign}". ` +
+      "Hãy chạy ensure-shared-captions.ts để kiểm tra bộ caption chung."
     );
   }
 
@@ -1880,9 +1868,16 @@ async function main(): Promise<void> {
     campaign.randomImages ??
     true;
 
+  const campaignImageFolder =
+    resolveCampaignImageFolder(IMAGE_FOLDER, campaignName);
+
+  console.log(
+    `🖼️ Thư mục ảnh campaign: ${campaignImageFolder}`
+  );
+
   const allImages =
     getImages(
-      campaign.imageFolder
+      campaignImageFolder
     );
 
   if (

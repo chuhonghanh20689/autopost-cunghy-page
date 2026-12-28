@@ -5,7 +5,6 @@ import { selectCampaignForToday } from "./shared-month-schedule";
 const PROJECT_ROOT = path.resolve(__dirname, "..");
 const SHARED_ROOT = path.resolve(PROJECT_ROOT, "..");
 const CONFIG_FILE = path.join(__dirname, "config", "campaign-config.json");
-const LOCAL_CAMPAIGNS_DIR = path.join(__dirname, "campaigns");
 const CAMPAIGN_STATE_FILE = path.join(SHARED_ROOT, "campaign-state.json");
 
 function readJson<T>(file: string): T {
@@ -26,10 +25,8 @@ function writeJsonAtomic(file: string, value: unknown): void {
 
 function main(): void {
   const selected = selectCampaignForToday();
-  const localCampaignFile = path.join(LOCAL_CAMPAIGNS_DIR, `${selected.campaign}.json`);
-  if (!fs.existsSync(localCampaignFile)) {
-    throw new Error(`Campaign chung hôm nay là "${selected.campaign}" nhưng Cung Hỷ chưa có cấu hình ảnh riêng: ${localCampaignFile}. Chỉ đưa campaign có file tương ứng trong fbpost/campaigns vào lịch dùng cho Cung Hỷ.`);
-  }
+  // Campaign configuration is validated in the shared autopost/campaigns folder
+  // by selectCampaignForToday(); this project does not need a duplicate local file.
 
   // Keep the existing posting pipeline intact: ensure-shared-captions.ts and
   // prepare-daily-batch.ts already read this local selector output.

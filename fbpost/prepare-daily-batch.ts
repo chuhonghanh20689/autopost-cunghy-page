@@ -2,6 +2,9 @@ import fs from "fs";
 import path from "path";
 import { createHash } from "crypto";
 import { SHARED_CURRENT_CAPTIONS_FILE } from "./shared-caption-paths";
+import { loadSharedCampaign } from "./shared-month-schedule";
+import { IMAGE_FOLDER } from "./config";
+import { resolveCampaignImageFolder } from "./campaign-image-paths";
 
 type Group = {
   name: string;
@@ -30,10 +33,7 @@ type SavedCaptions = {
 
 type Campaign = {
   name: string;
-  imageFolder: string;
-  imageCount?: number;
-  randomImages?: boolean;
-  mainKeyword: string;
+  mainKeyword?: string;
   primaryKeywords?: string[];
   productKeywords?: string[];
   audienceKeywords?: string[];
@@ -75,7 +75,6 @@ type PostingState = {
 
 const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, "data");
-const CAMPAIGNS_DIR = path.join(ROOT, "campaigns");
 
 const GROUPS_FILE = path.join(DATA_DIR, "groups.json");
 const BLOCKED_GROUPS_FILE = path.join(
@@ -148,21 +147,8 @@ function getCurrentCampaignName(): string {
   );
 }
 
-function loadCampaign(
-  campaignName: string
-): Campaign {
-  const file = path.join(
-    CAMPAIGNS_DIR,
-    `${campaignName}.json`
-  );
-
-  if (!fs.existsSync(file)) {
-    throw new Error(
-      `Không tìm thấy campaign:\n${file}`
-    );
-  }
-
-  return readJson<Campaign>(file);
+function loadCampaign(campaignName: string): Campaign {
+  return loadSharedCampaign<Campaign>(campaignName);
 }
 
 function getImages(
@@ -327,13 +313,9 @@ async function main(): Promise<void> {
    *
    * imageCount = số ảnh cho MỖI bài.
    */
-  const imagesPerPost =
-    campaign.imageCount ??
-    DEFAULT_IMAGES_PER_POST;
-
-  const randomImages =
-    campaign.randomImages ??
-    true;
+  // Campaign controls caption topic only. All campaigns use one project-wide image pool.
+  const imagesPerPost = DEFAULT_IMAGES_PER_POST;
+  const randomImages = true;
 
   console.log(
     `🖼️ Ảnh / bài: ${imagesPerPost}`
@@ -404,14 +386,16 @@ async function main(): Promise<void> {
   /*
    * 5. ALL IMAGES
    */
+  const campaignImageFolder = resolveCampaignImageFolder(IMAGE_FOLDER, campaignName);
+
   console.log(
-    `🖼️ Folder ảnh:\n${campaign.imageFolder}`
+    `🖼️ Thư mục ảnh gốc: ${IMAGE_FOLDER}`
+  );
+  console.log(
+    `🖼️ Thư mục ảnh campaign "${campaignName}": ${campaignImageFolder}`
   );
 
-  const allImages =
-    getImages(
-      campaign.imageFolder
-    );
+  const allImages = getImages(campaignImageFolder);
 
   console.log(
     `🖼️ Tổng ảnh trong folder: ${allImages.length}`
