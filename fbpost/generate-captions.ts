@@ -63,8 +63,9 @@ const HISTORY_FILE = path.join(
 const FOOTER = `--------------------------------------------
 Cung Hỷ Phát Tài
 📞 0859796267
-Zalo: 0945918855
-ADD1: 58 Nam Tràng, Trúc Bạch, Ba Đình, Hà Nội
+Zalo: 0859796267
+ADD1: 28 Xuân La, Tây Hồ, Hà Nội
+ADD2: 24 Quan Nhân, Thanh Xuân, Hà Nội
 `;
 
 /* =========================================================
